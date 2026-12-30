@@ -3969,6 +3969,126 @@ body.intro-locked {
   }
 }
 
+/* ==========================================================================
+   PROJECT GALLERY & POP-PUNK ZINE THEME (DO IT DAD)
+   ========================================================================== */
+.modal-gallery-stage {
+  margin-bottom: 16px;
+}
+
+.modal-gallery-main {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0a0a0c;
+  margin-bottom: 10px;
+}
+
+.modal-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.modal-gal-thumb {
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: #121215;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.modal-gal-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-gal-thumb span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--ink-muted);
+  padding: 4px 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-gal-thumb:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.modal-gal-thumb.active {
+  border-color: #c8f135;
+}
+
+/* Pop Punk Zine Accent inside Modal */
+.modal-panel.is-pop-punk {
+  border-color: #c8f135;
+  box-shadow: 0 0 0 1px rgba(255, 62, 138, 0.4), 0 28px 80px rgba(0, 0, 0, 0.85);
+}
+
+.modal-panel.is-pop-punk .card-badge {
+  background: #c8f135;
+  color: #0b0b0d;
+  border-color: #0b0b0d;
+  font-weight: 800;
+  transform: rotate(-1.5deg);
+}
+
+.modal-panel.is-pop-punk .is-pop-punk-stage .modal-gallery-main {
+  border: 2px solid #c8f135;
+  box-shadow: 6px 6px 0 #ff3e8a;
+  border-radius: 4px;
+}
+
+.modal-panel.is-pop-punk .modal-gal-thumb.active {
+  border-color: #ff3e8a;
+  box-shadow: 0 0 0 1px #c8f135;
+}
+
+.modal-panel.is-pop-punk .modal-gal-thumb.active span {
+  color: #c8f135;
+  font-weight: 700;
+}
+
+.modal-panel.is-pop-punk .wf-num {
+  background: #c8f135;
+  color: #0b0b0d;
+  border-color: #0b0b0d;
+  border-radius: 4px;
+  transform: rotate(-4deg);
+}
+
+.modal-panel.is-pop-punk .modal-workflow-box h4 {
+  color: #c8f135;
+}
+
+.modal-panel.is-pop-punk .job-box {
+  border-left: 3px solid #ff3e8a;
+}
+
+@media (max-width: 600px) {
+  .modal-gallery-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Consistent Box Sizing Across VI / JP / EN Language Switches */
 @media (min-width: 721px) {
   .hero-lead {

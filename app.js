@@ -657,6 +657,25 @@
           <iframe src="${proj.drivePreviewUrl}" title="Showreel 2026" allow="autoplay" allowfullscreen></iframe>
         </div>
       `;
+    } else if (proj.gallery && proj.gallery.length) {
+      const thumbsHtml = proj.gallery
+        .map(
+          (item, idx) => `
+            <button type="button" class="modal-gal-thumb ${idx === 0 ? "active" : ""}" data-gal-src="${item.src}" title="${item.label}">
+              <img src="${item.src}" alt="${item.label}" loading="lazy" />
+              <span>${item.label}</span>
+            </button>
+          `
+        )
+        .join("");
+      embedHtml = `
+        <div class="modal-gallery-stage ${proj.theme === "pop-punk" ? "is-pop-punk-stage" : ""}">
+          <div class="modal-gallery-main">
+            <img id="modalGalleryMainImg" src="${proj.gallery[0].src}" alt="${proj.gallery[0].label}" />
+          </div>
+          <div class="modal-gallery-strip">${thumbsHtml}</div>
+        </div>
+      `;
     } else if (proj.thumbnail) {
       embedHtml = `
         <div class="embed-wrap modal-thumb-wrap">
@@ -742,7 +761,18 @@
       </div>
     `;
 
+    const panel = modalOverlay.querySelector(".modal-panel");
+    if (panel) panel.classList.toggle("is-pop-punk", proj.theme === "pop-punk");
+
     document.getElementById("innerCloseBtn").addEventListener("click", closeModal);
+    modalBody.querySelectorAll(".modal-gal-thumb").forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        const mainImg = document.getElementById("modalGalleryMainImg");
+        if (mainImg) mainImg.src = thumb.dataset.galSrc;
+        modalBody.querySelectorAll(".modal-gal-thumb").forEach((tEl) => tEl.classList.remove("active"));
+        thumb.classList.add("active");
+      });
+    });
     modalBody.querySelectorAll(".modal-vid-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         const frame = document.getElementById("modalDriveIframe");

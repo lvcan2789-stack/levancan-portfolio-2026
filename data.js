@@ -821,10 +821,18 @@ const PROJECTS = [
     id: "do-it-dad",
     track: "storyboard",
     year: "2022",
-    client: "Do It Dad",
-    badge: "LOGO & MASCOT",
+    client: "Do It Dad (Chơi Đi Ba)",
+    badge: "POP PUNK • MERCH",
     accent: "gold",
+    theme: "pop-punk",
     thumbnail: "assets/doitdad-thumb.jpg",
+    gallery: [
+      { label: "Splatter Vinyl", src: "assets/doitdad-vinyl.jpg" },
+      { label: "Stickers & Picks", src: "assets/doitdad-stickers.jpg" },
+      { label: "Street Poster", src: "assets/doitdad-poster.jpg" },
+      { label: "Band Tee", src: "assets/doitdad-tee.jpg" },
+      { label: "Mascot Logo", src: "assets/doitdad-thumb.jpg" }
+    ],
     title: {
       vi: "Do It Dad - Mascot & Brand Visual",
       jp: "Do It Dad - マスコット & ロゴデザイン",
