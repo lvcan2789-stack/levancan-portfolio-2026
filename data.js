@@ -506,7 +506,7 @@ const PROJECTS = [
     client: "Bitget Wallet",
     badge: "FINTECH / WEB3",
     accent: "gold",
-    thumbnail: "assets/bitget-thumb.jpg",
+    thumbnail: "assets/bitget-thumb.jpg?v=20261230bitget",
     title: {
       vi: "Bitget Wallet - Product Motion Videos",
       jp: "Bitget Wallet - プロダクトモーション",
