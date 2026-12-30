@@ -374,6 +374,11 @@ const PROJECTS = [
     badge: "332K VIEWS",
     accent: "teal",
     youtubeId: "af8KWKJCjsg",
+    gallery: [
+      { label: "Title Artwork", src: "assets/cyber-3.jpg" },
+      { label: "Axe Warrior", src: "assets/cyber-1.jpg" },
+      { label: "Sword Hero", src: "assets/cyber-2.jpg" }
+    ],
     title: {
       vi: "Cyber Crush (Illustration & Animation)",
       jp: "Cyber Crush (イラスト・アニメMV)",
@@ -442,7 +447,7 @@ const PROJECTS = [
     client: "Họa Sĩ Giấu Mặt",
     badge: "SERIES",
     accent: "vermilion",
-    thumbnail: "assets/hoasigiaumat-thumb.jpg",
+    thumbnail: "assets/hoasigiaumat-thumb.jpg?v=20261230ready",
     title: {
       vi: "Họa Sĩ Giấu Mặt - Narrative Animation",
       jp: "Họa Sĩ Giấu Mặt - ストーリーアニメ",
@@ -636,6 +641,18 @@ const PROJECTS = [
     badge: "BLENDER 3D",
     accent: "gold",
     thumbnail: "assets/jewelry-thumb.jpg",
+    gallery: [
+      { label: "Collection Sheet", src: "assets/jewelry-thumb.jpg" },
+      { label: "01 Skull Ring", src: "assets/ring-01.jpg" },
+      { label: "02 Jar Warrior", src: "assets/ring-02.jpg" },
+      { label: "03 Rose Ring", src: "assets/ring-03.jpg" },
+      { label: "04 Leaf Pendant", src: "assets/ring-04.jpg" },
+      { label: "05 Onion Knight", src: "assets/ring-05.jpg" },
+      { label: "06 Winged Dragon", src: "assets/ring-06.jpg" },
+      { label: "07 Flame Creature", src: "assets/ring-07.jpg" },
+      { label: "08 Thorn Crown", src: "assets/ring-08.jpg" },
+      { label: "09 Eastern Dragon", src: "assets/ring-09.jpg" }
+    ],
     title: {
       vi: "Jewelry Model Collection (3D Modeling)",
       jp: "ジュエリー3Dモデルコレクション",
@@ -697,7 +714,8 @@ const PROJECTS = [
     client: "Bitget & YouTube Animation",
     badge: "6 STORYBOARDS",
     accent: "gold",
-    thumbnail: "assets/storyboard-thumb.jpg",
+    posterKanji: "絵コンテ",
+    posterSub: "STORYBOARD // 06 DECKS",
     title: {
       vi: "Commercial & Animation Storyboards",
       jp: "絵コンテ (Ekonte) コレクション",
@@ -744,8 +762,7 @@ const PROJECTS = [
     thumbnail: "assets/mihama-thumb.jpg?v=20261230mihama",
     gallery: [
       { label: "Exterior & Noren", src: "assets/mihama-thumb.jpg?v=20261230mihama" },
-      { label: "MIHAMA Emblem", src: "assets/mihama-logo.jpg?v=20261230mihama" },
-      { label: "Identity Mockup", src: "assets/mihama-identity.jpg" }
+      { label: "MIHAMA Emblem", src: "assets/mihama-logo.jpg?v=20261230mihama" }
     ],
     websiteUrl: "https://travel.rakuten.co.jp/HOTEL/188958/188958.html",
     websiteLabel: {

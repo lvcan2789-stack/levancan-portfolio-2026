@@ -281,7 +281,16 @@
       const hasDriveVideo = Boolean(proj.driveVideoId || (proj.driveVideos && proj.driveVideos.length));
       const hasDriveDocs = Boolean(proj.driveDocs && proj.driveDocs.length);
       const hasVideo = Boolean(proj.youtubeId || hasDriveVideo);
-      if (proj.thumbnail) {
+      if (proj.posterKanji) {
+        mediaHtml = `
+          <div class="card-video-wrap">
+            <div class="card-kanji-poster">
+              <span class="kanji-poster-main">${proj.posterKanji}</span>
+              ${proj.posterSub ? `<span class="kanji-poster-sub">${proj.posterSub}</span>` : ""}
+            </div>
+          </div>
+        `;
+      } else if (proj.thumbnail) {
         mediaHtml = `
           <div class="card-video-wrap">
             <div class="card-thumb-poster">
@@ -600,6 +609,27 @@
   function openProjectModal(proj) {
     const lang = window.currentLang || "vi";
     let embedHtml = "";
+    const buildGalleryStage = (items) => {
+      const thumbsHtml = items
+        .map(
+          (item, idx) => `
+            <button type="button" class="modal-gal-thumb ${idx === 0 ? "active" : ""}" data-gal-src="${item.src}" title="${item.label}">
+              <img src="${item.src}" alt="${item.label}" loading="lazy" />
+              <span>${item.label}</span>
+            </button>
+          `
+        )
+        .join("");
+      return `
+        <div class="modal-gallery-stage ${proj.theme === "pop-punk" ? "is-pop-punk-stage" : proj.theme === "ryokan" ? "is-ryokan-stage" : ""}">
+          <div class="modal-gallery-main">
+            <img id="modalGalleryMainImg" src="${items[0].src}" alt="${items[0].label}" />
+          </div>
+          <div class="modal-gallery-strip">${thumbsHtml}</div>
+        </div>
+      `;
+    };
+
     if (proj.youtubeId) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
@@ -609,6 +639,7 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
         </div>
+        ${proj.gallery && proj.gallery.length ? buildGalleryStage(proj.gallery) : ""}
       `;
     } else if (proj.driveVideos && proj.driveVideos.length) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
@@ -659,24 +690,7 @@
         </div>
       `;
     } else if (proj.gallery && proj.gallery.length) {
-      const thumbsHtml = proj.gallery
-        .map(
-          (item, idx) => `
-            <button type="button" class="modal-gal-thumb ${idx === 0 ? "active" : ""}" data-gal-src="${item.src}" title="${item.label}">
-              <img src="${item.src}" alt="${item.label}" loading="lazy" />
-              <span>${item.label}</span>
-            </button>
-          `
-        )
-        .join("");
-      embedHtml = `
-        <div class="modal-gallery-stage ${proj.theme === "pop-punk" ? "is-pop-punk-stage" : proj.theme === "ryokan" ? "is-ryokan-stage" : ""}">
-          <div class="modal-gallery-main">
-            <img id="modalGalleryMainImg" src="${proj.gallery[0].src}" alt="${proj.gallery[0].label}" />
-          </div>
-          <div class="modal-gallery-strip">${thumbsHtml}</div>
-        </div>
-      `;
+      embedHtml = buildGalleryStage(proj.gallery);
     } else if (proj.thumbnail) {
       embedHtml = `
         <div class="embed-wrap modal-thumb-wrap">
@@ -735,13 +749,6 @@
               <strong>${proj.tools.join(", ")}</strong>
             </div>
           </div>
-
-          <h4 style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-gold); margin:0 0 8px;">
-            ${t("modal.files")}
-          </h4>
-          <ul class="modal-files">
-            ${proj.files.map((f) => `<li>🎬 ${f}</li>`).join("")}
-          </ul>
         </div>
 
         <div class="modal-process-col">
