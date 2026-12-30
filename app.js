@@ -278,32 +278,31 @@
       const comingLabel = t("card.comingSoon");
       let mediaHtml = "";
 
-      if (proj.youtubeId) {
-        mediaHtml = `
-          <div class="card-video-wrap" data-stop-card-click="true">
-            <iframe src="https://www.youtube.com/embed/${proj.youtubeId}?rel=0"
-              title="${proj.title[window.currentLang]}"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
-          </div>
-        `;
-      } else if (proj.driveVideoId) {
-        mediaHtml = `
-          <div class="card-video-wrap" data-stop-card-click="true">
-            <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview"
-              title="${proj.title[window.currentLang]}"
-              loading="lazy"
-              allow="autoplay"
-              allowfullscreen></iframe>
-          </div>
-        `;
-      } else if (proj.thumbnail) {
+      if (proj.thumbnail) {
         mediaHtml = `
           <div class="card-video-wrap">
             <div class="card-thumb-poster">
               <img src="${proj.thumbnail}" alt="${proj.title[window.currentLang]}" loading="lazy" />
               <span class="poster-play-btn">▶</span>
+            </div>
+          </div>
+        `;
+      } else if (proj.youtubeId) {
+        mediaHtml = `
+          <div class="card-video-wrap">
+            <div class="card-thumb-poster">
+              <img src="https://img.youtube.com/vi/${proj.youtubeId}/hqdefault.jpg" alt="${proj.title[window.currentLang]}" loading="lazy" />
+              <span class="poster-play-btn">▶</span>
+            </div>
+          </div>
+        `;
+      } else if (proj.driveVideoId) {
+        mediaHtml = `
+          <div class="card-video-wrap">
+            <div class="card-video-poster">
+              <span class="poster-play-btn">▶</span>
+              <span class="coming-badge">VIDEO READY</span>
+              <span class="poster-caption">${proj.files.length} FILE${proj.files.length > 1 ? "S" : ""} • DRIVE</span>
             </div>
           </div>
         `;
@@ -319,7 +318,7 @@
         `;
       }
 
-      const ytTag = proj.youtubeId ? "▶ YOUTUBE" : proj.driveVideoId ? "▶ VIDEO" : "CASE STUDY ↗";
+      const ytTag = proj.youtubeId || proj.driveVideoId ? "▶ XEM VIDEO & QUY TRÌNH" : "CASE STUDY ↗";
       card.innerHTML = `
         <div>
           <div class="card-top">
@@ -476,14 +475,124 @@
     `;
   }
 
+  function getProjectWorkflow(proj, lang) {
+    if (proj.workflow && proj.workflow[lang]) return proj.workflow[lang];
+    const toolsText = proj.tools.join(" / ");
+    const map = {
+      animation: {
+        vi: [
+          { title: "Nhận Brief & Đọc Layout", detail: "Phân tích kịch bản, thời lượng cut, nhịp nhạc và yêu cầu tỷ lệ nhân vật từ đạo diễn." },
+          { title: "Phác thảo & Clean-up Keyframe", detail: `Triển khai nét sạch, giữ ổn định form nhân vật và biểu cảm qua ${toolsText}.` },
+          { title: "In-between & Tô màu / Shading", detail: "Hoàn thiện chuyển động mượt mà, tách layer ánh sáng và bóng đổ theo chuẩn sản xuất." },
+          { title: "Compositing & Bàn giao Master", detail: "Ghép cảnh, chỉnh nhịp đồng bộ âm thanh và xuất file bàn giao đúng deadline." }
+        ],
+        jp: [
+          { title: "ブリーフ確認・レイアウト設計", detail: "監督の指示・尺・リズム・キャラクター設定を正確に把握。" },
+          { title: "原画・クリーンアップ作画", detail: `${toolsText} を用い、一貫したフォルムと表情で線画を制作。` },
+          { title: "動画・彩色・シェーディング", detail: "滑らかな動きと光影のレイヤー分けを丁寧に仕上げ。" },
+          { title: "コンポジット・マスター納品", detail: "背景合成・音合わせを行い、最終データを納品。" }
+        ],
+        en: [
+          { title: "Briefing & Layout Breakdown", detail: "Analyze director notes, shot timing, audio rhythm, and character model sheets." },
+          { title: "Rough Pass & Clean-up", detail: `Execute clean linework and consistent proportions using ${toolsText}.` },
+          { title: "In-betweening & Cel Shading", detail: "Polish motion arcs, secondary action, and lighting/shadow layers." },
+          { title: "Compositing & Final Delivery", detail: "Composite scenes, sync to audio cues, and deliver broadcast-ready masters." }
+        ]
+      },
+      vfx: {
+        vi: [
+          { title: "Phân tích Source & Concept", detail: "Xác định điểm nhấn thị giác, góc máy, ánh sáng môi trường và nhịp cắt dựng." },
+          { title: "Thiết kế Asset & Motion Keyframe", detail: `Dựng text 3D, particle, UI motion hoặc tracking bằng ${toolsText}.` },
+          { title: "Compositing & Color Blending", detail: "Hòa trộn ánh sáng, glow, motion blur và hạt phim để khớp 100% cảnh quay." },
+          { title: "Sound Sync & Export Master", detail: "Khớp hiệu ứng theo SFX/BGM và xuất bản định dạng tối ưu theo yêu cầu khách hàng." }
+        ],
+        jp: [
+          { title: "素材分析・演出設計", detail: "映像の見せ場、カメラワーク、環境光、編集リズムを設計。" },
+          { title: "アセット・モーション制作", detail: `${toolsText} で3Dテキスト、エフェクト、モーショングラフィックスを構築。` },
+          { title: "コンポジット・なじませ調整", detail: "ライティング、ブラー、質感調整で実写や背景と自然に融合。" },
+          { title: "音響同期・最終書き出し", detail: "SE/BGMとタイミングを合わせ、高画質マスターを納品。" }
+        ],
+        en: [
+          { title: "Footage Analysis & Lookdev", detail: "Map visual focal points, camera tracking, lighting cues, and pacing." },
+          { title: "Asset & Kinetic Motion Build", detail: `Craft 3D typography, particles, or UI motion inside ${toolsText}.` },
+          { title: "Compositing & Lighting Blend", detail: "Integrate glow, depth blur, and color grading seamlessly into plates." },
+          { title: "Audio Sync & Master Export", detail: "Lock keyframes to SFX/BGM beats and render final client deliverables." }
+        ]
+      },
+      ai: {
+        vi: [
+          { title: "Định hình Kịch bản & Prompt System", detail: "Xây dựng storyboard, cấu trúc prompt và khóa tính nhất quán nhân vật/bối cảnh." },
+          { title: "Generate Visual & Motion Pass", detail: `Tạo hình ảnh và chuyển động AI có kiểm soát qua ${toolsText}.` },
+          { title: "Hậu kỳ & Fix Detail Thủ công", detail: "Xử lý lỗi khung hình, upscale độ nét, ghép cảnh và color grading đồng nhất." },
+          { title: "Dựng Hoàn chỉnh & Bàn giao", detail: "Cắt dựng nhịp thương mại, chèn nhạc/SFX và xuất bản đa tỷ lệ." }
+        ],
+        jp: [
+          { title: "構成設計・プロンプト設計", detail: "絵コンテ作成とキャラクター・世界観の一貫性ルールを設計。" },
+          { title: "AI生成・モーション制御", detail: `${toolsText} を活用して狙い通りの映像素材を生成。` },
+          { title: "手動レタッチ・ポスプロ補正", detail: "破綻箇所の修正、高解像度化、カラーグレーディングを実施。" },
+          { title: "本編集・納品フォーマット化", detail: "CMテンポに合わせて編集し、各媒体向けに出力。" }
+        ],
+        en: [
+          { title: "Storyboard & Prompt Architecture", detail: "Lock narrative beats, visual references, and character consistency." },
+          { title: "Controlled AI Generation", detail: `Generate base visuals and motion passes via ${toolsText}.` },
+          { title: "Manual Cleanup & Post-Production", detail: "Fix artifacts, upscale, composite shots, and unify color grading." },
+          { title: "Commercial Cut & Delivery", detail: "Edit to commercial pacing, mix audio, and export multi-ratio masters." }
+        ]
+      },
+      "3d": {
+        vi: [
+          { title: "Blocking & Tỉ lệ Không gian", detail: "Dựng bố cục khung cảnh, tỷ lệ khối chính và góc camera chuẩn." },
+          { title: "Modeling & Retopology", detail: `Hoàn thiện chi tiết 3D, tối ưu lưới và UV qua ${toolsText}.` },
+          { title: "Texturing & PBR Lighting", detail: "Thiết lập chất liệu kim loại/gỗ/vải, ánh sáng môi trường và phản chiếu." },
+          { title: "Render / Tối ưu Real-time", detail: "Xuất ảnh/video chất lượng cao hoặc đóng gói prefab chạy mượt trong engine." }
+        ],
+        jp: [
+          { title: "ブロッキング・空間設計", detail: "主要ボリューム、スケール感、カメラアングルを構築。" },
+          { title: "モデリング・UV展開", detail: `${toolsText} でディテール造形とメッシュ・UVを最適化。` },
+          { title: "PBRマテリアル・ライティング", detail: "質感設定と環境光・反射のルックデブを調整。" },
+          { title: "レンダリング・最適化納品", detail: "静止画/映像出力またはリアルタイムエンジン向けに最適化。" }
+        ],
+        en: [
+          { title: "Spatial Blocking & Camera", detail: "Establish scene proportions, architectural layout, and camera framing." },
+          { title: "3D Modeling & UV Prep", detail: `Build detailed geometry and clean topology/UVs using ${toolsText}.` },
+          { title: "PBR Texturing & Lighting", detail: "Author realistic shaders, reflections, and atmospheric lighting." },
+          { title: "Render & Engine Integration", detail: "Output high-res renders or optimize assets for real-time playback." }
+        ]
+      },
+      storyboard: {
+        vi: [
+          { title: "Nghiên cứu Brand & Thông điệp", detail: "Tiếp nhận brief, xác định đối tượng mục tiêu và cá tính hình ảnh thương hiệu." },
+          { title: "Thumbnail Sketch & Storyboard", detail: `Phác thảo bố cục từng khung hình, đường dẫn mắt và chuyển cảnh bằng ${toolsText}.` },
+          { title: "Key Visual & Hệ thống Nhận diện", detail: "Hoàn thiện bảng màu, typography, nhân vật đại diện và ấn phẩm đi kèm." },
+          { title: "Đóng gói Guideline & Bàn giao", detail: "Chuẩn hóa file gốc, hướng dẫn triển khai cho team sản xuất & truyền thông." }
+        ],
+        jp: [
+          { title: "ブランド分析・コンセプト立案", detail: "課題ヒアリングからターゲット像とビジュアル方向性を定義。" },
+          { title: "サムネイル・絵コンテ作成", detail: `${toolsText} で構図・視線誘導・カット割りを設計。` },
+          { title: "キービジュアル・展開デザイン", detail: "配色、タイポグラフィ、キャラクター、各種媒体へ展開。" },
+          { title: "ガイドライン化・データ納品", detail: "制作・運用チーム向けの仕様書と元データを整理し納品。" }
+        ],
+        en: [
+          { title: "Brand Discovery & Positioning", detail: "Align on target audience, core message, and visual direction." },
+          { title: "Thumbnailing & Storyboarding", detail: `Sketch shot composition, visual flow, and transitions in ${toolsText}.` },
+          { title: "Key Visual & Identity System", detail: "Refine color palette, typography, character design, and collateral." },
+          { title: "Guideline & Source Handover", detail: "Package clean layered source files and production guidelines." }
+        ]
+      }
+    };
+    const pool = map[proj.track] || map.vfx;
+    return pool[lang] || pool.vi;
+  }
+
   function openProjectModal(proj) {
+    const lang = window.currentLang || "vi";
     let embedHtml = "";
     if (proj.youtubeId) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
         <div class="embed-wrap">
           <iframe src="https://www.youtube.com/embed/${proj.youtubeId}?rel=0"
-            title="${proj.title[window.currentLang]}"
+            title="${proj.title[lang]}"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
         </div>
@@ -492,7 +601,7 @@
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
         <div class="embed-wrap">
-          <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview" title="${proj.title[window.currentLang]}" allow="autoplay" allowfullscreen></iframe>
+          <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview" title="${proj.title[lang]}" allow="autoplay" allowfullscreen></iframe>
         </div>
       `;
     } else if (proj.drivePreviewUrl) {
@@ -502,43 +611,87 @@
           <iframe src="${proj.drivePreviewUrl}" title="Showreel 2026" allow="autoplay" allowfullscreen></iframe>
         </div>
       `;
+    } else if (proj.thumbnail) {
+      embedHtml = `
+        <div class="embed-wrap modal-thumb-wrap">
+          <img src="${proj.thumbnail}" alt="${proj.title[lang]}" />
+        </div>
+      `;
+    } else {
+      embedHtml = `
+        <div class="embed-wrap modal-drive-fallback">
+          <div class="card-video-poster">
+            <span class="poster-play-btn">▶</span>
+            <span class="coming-badge">${t("card.comingSoon")}</span>
+            <span class="poster-caption">${proj.files.length} FILE${proj.files.length > 1 ? "S" : ""} • DRIVE</span>
+          </div>
+        </div>
+      `;
     }
 
+    const steps = getProjectWorkflow(proj, lang);
+    const workflowHtml = steps
+      .map(
+        (st, idx) => `
+          <div class="workflow-step-item">
+            <span class="wf-num">0${idx + 1}</span>
+            <div class="wf-copy">
+              <strong>${st.title}</strong>
+              <p>${st.detail}</p>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
     modalBody.innerHTML = `
-      <span class="card-badge ${proj.accent}">${proj.badge} • ${proj.year}</span>
-      <h2 style="font-family:var(--font-display); margin:12px 0 8px;">${proj.title[window.currentLang]}</h2>
-      <p style="color:var(--ink-muted); margin:0 0 12px;">${proj.summary[window.currentLang]}</p>
-
-      ${embedHtml}
-
-      <div class="job-box">
-        <h4>${t("modal.jobTitle")}</h4>
-        <p>${proj.jobDesc[window.currentLang]}</p>
+      <div class="modal-header-block">
+        <span class="card-badge ${proj.accent}">${proj.badge} • ${proj.year}</span>
+        <h2 style="font-family:var(--font-display); margin:10px 0 6px;">${proj.title[lang]}</h2>
+        <p style="color:var(--ink-muted); margin:0;">${proj.summary[lang]}</p>
       </div>
 
-      <div class="modal-meta-grid">
-        <div>
-          <span>${t("modal.client")}</span>
-          <strong>${proj.client}</strong>
+      <div class="modal-showcase-grid">
+        <div class="modal-video-col">
+          ${embedHtml}
+
+          <div class="modal-meta-grid">
+            <div>
+              <span>${t("modal.client")}</span>
+              <strong>${proj.client}</strong>
+            </div>
+            <div>
+              <span>${t("modal.role")}</span>
+              <strong>${proj.role[lang]}</strong>
+            </div>
+            <div>
+              <span>${t("modal.tools")}</span>
+              <strong>${proj.tools.join(", ")}</strong>
+            </div>
+          </div>
+
+          <h4 style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-gold); margin:0 0 8px;">
+            ${t("modal.files")}
+          </h4>
+          <ul class="modal-files">
+            ${proj.files.map((f) => `<li>🎬 ${f}</li>`).join("")}
+          </ul>
         </div>
-        <div>
-          <span>${t("modal.role")}</span>
-          <strong>${proj.role[window.currentLang]}</strong>
-        </div>
-        <div>
-          <span>${t("modal.tools")}</span>
-          <strong>${proj.tools.join(", ")}</strong>
+
+        <div class="modal-process-col">
+          <div class="job-box">
+            <h4>${t("modal.jobTitle")}</h4>
+            <p>${proj.jobDesc[lang]}</p>
+          </div>
+
+          <div class="modal-workflow-box">
+            <h4>${t("modal.workflowTitle")}</h4>
+            <div class="workflow-steps-list">${workflowHtml}</div>
+          </div>
         </div>
       </div>
 
-      <h4 style="font-family:var(--font-mono); font-size:0.78rem; color:var(--accent-gold); margin:0 0 8px;">
-        ${t("modal.files")}
-      </h4>
-      <ul class="modal-files">
-        ${proj.files.map((f) => `<li>🎬 ${f}</li>`).join("")}
-      </ul>
-
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <div class="modal-actions-row">
         <a href="${proj.driveUrl}" target="_blank" rel="noopener" class="btn btn-primary">${t("modal.openFolder")}</a>
         <button type="button" class="btn btn-ghost" id="innerCloseBtn">${t("modal.close")}</button>
       </div>

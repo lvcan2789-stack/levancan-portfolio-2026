@@ -2443,13 +2443,13 @@ button {
 .modal-panel {
   position: relative;
   width: 100%;
-  max-width: 780px;
+  max-width: 1040px;
   max-height: 90vh;
   overflow-y: auto;
   background: var(--bg-surface);
-  border: 1px solid rgba(200, 162, 100, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 28px 30px;
 }
 
 .modal-close {
@@ -3806,5 +3806,110 @@ body.intro-locked {
 
   .studio-stage-body .kamon-3d-stage {
     height: 310px;
+  }
+}
+
+/* ==========================================================================
+   PROJECT SHOWCASE MODAL (2-COLUMN VIDEO + PRODUCTION WORKFLOW)
+   ========================================================================== */
+.modal-header-block {
+  padding-right: 42px;
+  margin-bottom: 18px;
+}
+
+.modal-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.modal-video-col .embed-wrap {
+  margin: 0 0 16px;
+}
+
+.modal-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-workflow-box {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-dark);
+}
+
+.modal-workflow-box h4 {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-kamon);
+  text-transform: uppercase;
+}
+
+.workflow-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workflow-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(10, 10, 12, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wf-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(217, 56, 41, 0.16);
+  border: 1px solid rgba(217, 56, 41, 0.5);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-copy strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.wf-copy p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.modal-actions-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-dark);
+}
+
+@media (max-width: 860px) {
+  .modal-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
