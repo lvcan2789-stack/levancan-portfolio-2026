@@ -306,6 +306,39 @@ const TRACKS = [
 
 const PROJECTS = [
   {
+    id: "anhtu-ho-chi-minh",
+    track: "animation",
+    year: "2025",
+    client: "Ca sĩ Anh Tú - Official MV",
+    badge: "2D CLEAN-UP MV",
+    accent: "vermilion",
+    thumbnail: "assets/anhtu-hcm-thumb.jpg",
+    title: {
+      vi: "Hồ Chí Minh (Anh Tú) - 2D Animation MV",
+      jp: "ホーチミン (Anh Tú) - 2DアニメMV",
+      en: "Ho Chi Minh (Anh Tu) - 2D Animation MV"
+    },
+    summary: {
+      vi: "Thực hiện các phân đoạn 2D Animation Clean-up (S8.2–8.4, S10, S17) cho MV ca nhạc lịch sử của ca sĩ Anh Tú.",
+      jp: "歌手Anh Túの歴史テーマMVにおける2Dアニメーション・クリンナップ（S8.2〜8.4、S10、S17）を担当。",
+      en: "2D Animation clean-up sequences (S8.2–8.4, S10, S17) for singer Anh Tu's historical tribute Music Video."
+    },
+    jobDesc: {
+      vi: "Tiếp nhận bản phác thảo keyframe từ đội ngũ đạo diễn, thực hiện đi nét sạch (clean-up) và giữ chuẩn tạo hình nhân vật lịch sử cùng các phân cảnh quần chúng qua 3 cụm cảnh lớn (S8.2–8.4, S10, S17).",
+      jp: "演出チームからの原画を受け取り、歴史的人物や群衆シーンを含む主要3シークエンス（S8.2〜8.4、S10、S17）のクリンナップ作画を担当。緻密な線画と表情の一貫性を保ちながら納品しました。",
+      en: "Executed frame-by-frame clean-up from rough keyframes across 3 major sequences (S8.2–8.4, S10, S17), preserving historical character likeness and crowd motion consistency."
+    },
+    role: { vi: "2D Animator / Clean-up Artist", jp: "2Dアニメーター / クリンナップ", en: "2D Animator / Clean-up Artist" },
+    tools: ["2D Animation", "Clean-up", "After Effects"],
+    driveVideos: [
+      { label: "S8.2–8.4 Clean", id: "1VkC3Fcg3oyYjp_p10YE-19E41KRsICVk" },
+      { label: "S10 Clean", id: "1xAT2-4Q9h3psChqaKnnNY7A4tLniwhiU" },
+      { label: "S17 Clean", id: "1X1yagbZb1SkvDQsBGdsGZOOcTI_BSr2O" }
+    ],
+    driveUrl: "https://drive.google.com/drive/folders/10XmadEEbhGnr6fq2zceoiVOACqeLpPe1",
+    files: ["S8.2-8.4-Clean.mov", "s10-Clean.mov", "s17-Clean.mov"]
+  },
+  {
     id: "captain-boy",
     track: "animation",
     year: "2025",
