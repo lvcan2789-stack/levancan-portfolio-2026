@@ -463,17 +463,17 @@ const PROJECTS = [
       en: "Hoa Si Giau Mat - Narrative Animation"
     },
     summary: {
-      vi: "Các tập animation kể chuyện (MUASIGIAUMAT 1 & 2) với chuyển động nhân vật mượt mà và ánh sáng giàu cảm xúc.",
-      jp: "ストーリーテリング重視のキャラクターアニメーション作品群（MUASIGIAUMAT 1・2）。",
-      en: "Narrative character animation episodes (MUASIGIAUMAT 1 & 2) with expressive motion and atmospheric lighting."
+      vi: "Các tập animation kể chuyện (MUASIGIAUMAT 1 & 2) được vẽ frame-by-frame hoàn toàn trên Toon Boom Harmony với nét diễn giàu cảm xúc.",
+      jp: "Toon Boom Harmonyによるフルフレームバイフレーム（手描き）作画で仕上げたストーリーアニメ作品群（MUASIGIAUMAT 1・2）。",
+      en: "Narrative character animation episodes (MUASIGIAUMAT 1 & 2) hand-drawn frame-by-frame in Toon Boom Harmony."
     },
     jobDesc: {
-      vi: "Rigging và diễn hoạt biểu cảm nhân vật 2D/Live2D, dựng cảnh và ghép hiệu ứng ánh sáng kể chuyện theo kịch bản dài tập cho kênh nội dung sáng tạo.",
-      jp: "2DおよびLive2Dによるキャラクターリギング・表情アニメーション、背景コンポジット、ライティング演出を担当し、長尺ストーリー動画として完成させました。",
-      en: "2D/Live2D character rigging, expressive lip-sync/acting, scene compositing, and atmospheric lighting for narrative episodes."
+      vi: "Vẽ diễn hoạt frame-by-frame thủ công bằng Toon Boom Harmony (keyframe, in-between, clean-up và biểu cảm nhân vật), kết hợp dựng cảnh và hậu kỳ ánh sáng kể chuyện cho kênh nội dung sáng tạo.",
+      jp: "Toon Boom Harmonyを用いた手描きのフレームバイフレーム作画（原画・動画・クリンナップ・表情演技）を一貫して担当し、背景コンポジットとライティング演出で長尺ストーリー動画として完成させました。",
+      en: "Hand-drawn frame-by-frame 2D animation in Toon Boom Harmony (keyframes, in-betweens, clean-up, and character acting), paired with scene compositing and atmospheric lighting."
     },
     role: { vi: "2D Animator & Compositor", jp: "2Dアニメーター・コンポジター", en: "2D Animator & Compositor" },
-    tools: ["After Effects", "Live2D", "Premiere Pro"],
+    tools: ["Toon Boom Harmony", "After Effects", "Premiere Pro"],
     driveVideos: [
       { label: "MUASIGIAUMAT 1", id: "16vI38N2zBrPmtgU4Mi6vWm20xKD6pF9k" },
       { label: "MUASIGIAUMAT 2", id: "1vXQnCkilkJiFwud6EEUBbZj1n91J5VDn" }
