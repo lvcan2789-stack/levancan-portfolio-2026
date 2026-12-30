@@ -603,10 +603,10 @@ const PROJECTS = [
     accent: "vermilion",
     thumbnail: "assets/mech-thumb.jpg",
     gallery: [
-      { label: "Hangar Overview", src: "assets/mech-1.jpg" },
-      { label: "Mech Assembly", src: "assets/mech-2.jpg" },
-      { label: "Corridor Shot", src: "assets/mech-3.jpg" },
-      { label: "Front Elevation", src: "assets/mech-4.jpg" }
+      { label: "Hangar Overview", src: "assets/mech-1.jpg?v=20261230mech2" },
+      { label: "Mech Assembly", src: "assets/mech-2.jpg?v=20261230mech2" },
+      { label: "Corridor Shot", src: "assets/mech-3.jpg?v=20261230mech2" },
+      { label: "Front Elevation", src: "assets/mech-4.jpg?v=20261230mech2" }
     ],
     title: {
       vi: "Mech Maintenance Bay (3D Environment)",
