@@ -457,6 +457,11 @@ button {
   color: var(--accent-gold);
 }
 
+.hero-share-btn {
+  border-radius: 999px;
+  padding: 13px 22px;
+}
+
 @media (max-width: 640px) {
   .share-btn span {
     display: none;
