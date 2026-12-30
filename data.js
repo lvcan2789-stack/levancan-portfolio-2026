@@ -406,19 +406,19 @@ const PROJECTS = [
     id: "hoasigiaumat",
     track: "animation",
     year: "2025",
-    client: "Họa Sĩ Giấu Mặt & ICHI",
+    client: "Họa Sĩ Giấu Mặt",
     badge: "SERIES",
     accent: "vermilion",
-    thumbnail: "assets/ichi-thumb.jpg",
+    thumbnail: "assets/hoasigiaumat-thumb.jpg",
     title: {
-      vi: "Họa Sĩ Giấu Mặt & ICHI Animation",
-      jp: "Họa Sĩ Giấu Mặt & ICHI アニメ",
-      en: "Hoa Si Giau Mat & ICHI Animation"
+      vi: "Họa Sĩ Giấu Mặt - Narrative Animation",
+      jp: "Họa Sĩ Giấu Mặt - ストーリーアニメ",
+      en: "Hoa Si Giau Mat - Narrative Animation"
     },
     summary: {
-      vi: "Các tập animation kể chuyện (MUASIGIAUMAT 1 & 2) cùng dự án ICHI với chuyển động nhân vật mượt mà.",
-      jp: "ストーリーテリング重視のキャラクターアニメーション作品群（MUASIGIAUMAT 1・2、ICHI）。",
-      en: "Narrative character animation episodes (MUASIGIAUMAT 1 & 2) and ICHI motion showcase."
+      vi: "Các tập animation kể chuyện (MUASIGIAUMAT 1 & 2) với chuyển động nhân vật mượt mà và ánh sáng giàu cảm xúc.",
+      jp: "ストーリーテリング重視のキャラクターアニメーション作品群（MUASIGIAUMAT 1・2）。",
+      en: "Narrative character animation episodes (MUASIGIAUMAT 1 & 2) with expressive motion and atmospheric lighting."
     },
     jobDesc: {
       vi: "Rigging và diễn hoạt biểu cảm nhân vật 2D/Live2D, dựng cảnh và ghép hiệu ứng ánh sáng kể chuyện theo kịch bản dài tập cho kênh nội dung sáng tạo.",
@@ -429,75 +429,43 @@ const PROJECTS = [
     tools: ["After Effects", "Live2D", "Premiere Pro"],
     driveVideos: [
       { label: "MUASIGIAUMAT 1", id: "16vI38N2zBrPmtgU4Mi6vWm20xKD6pF9k" },
-      { label: "MUASIGIAUMAT 2", id: "1vXQnCkilkJiFwud6EEUBbZj1n91J5VDn" },
-      { label: "ICHI", id: "1pj_LeJuneGUp1XMDVsQt24at435SKddO" }
+      { label: "MUASIGIAUMAT 2", id: "1vXQnCkilkJiFwud6EEUBbZj1n91J5VDn" }
     ],
     driveUrl: "https://drive.google.com/drive/folders/1-9ZtYS3JW5nalzNXWt4itlYVeS-nqIVw",
-    files: ["MUASIGIAUMAT 1.mp4", "MUASIGIAUMAT 2.mp4", "ICHI.mp4"]
+    files: ["MUASIGIAUMAT 1.mp4", "MUASIGIAUMAT 2.mp4"]
   },
   {
-    id: "vfx-pachinko",
+    id: "tokusatsu-japanese-vfx",
     track: "vfx",
     year: "2025",
-    client: "Japan Market (Confidential)",
-    badge: "EXPERT VFX",
-    accent: "vermilion",
-    thumbnail: "assets/pachinko-thumb.jpg",
-    title: {
-      vi: "Pachinko 3D Text & Explosion VFX",
-      jp: "パチンコ 3Dテキスト・爆発VFX",
-      en: "Pachinko 3D Text & Explosion VFX"
-    },
-    summary: {
-      vi: "Hiệu ứng kỹ xảo cháy nổ, hạt particle và kinetic typography tiếng Nhật cường độ cao cho thị trường Nhật.",
-      jp: "日本のエンターテインメント市場向けの高密度な爆発エフェクト・パーティクル・3D日本語タイポグラフィ演出。",
-      en: "High-impact particle explosions, 3D Japanese typography, and kinetic VFX for Japanese entertainment promos."
-    },
-    jobDesc: {
-      vi: "Nhận brief trực tiếp từ đối tác Nhật, thiết kế hệ thống chữ Kanji/Katakana 3D ánh kim, dựng chuỗi hiệu ứng cháy nổ, tia lửa và chuyển cảnh tốc độ cao trên After Effects (tối ưu 60fps).",
-      jp: "日本のクライアントより直接要件を受領し、重厚なメタリック3D日本語テキスト、爆発・火花パーティクル、60fpsの高速トランジションをAfter Effectsで構築しました。",
-      en: "Direct Japanese client brief: built metallic 3D Kanji/Katakana typography, multi-pass explosion/spark particles, and 60fps high-energy transitions in After Effects."
-    },
-    role: { vi: "Lead VFX & Motion Designer", jp: "リードVFX・モーションデザイナー", en: "Lead VFX & Motion Designer" },
-    tools: ["After Effects", "Particular / 3D Text", "Premiere Pro"],
-    driveVideos: [
-      { label: "パチンコ 1", id: "10X8bqEQHc2B57qz8k7wtTibv9PpNui67" },
-      { label: "パチンコ 2", id: "1x9EVvxx4c1R7B59qdwefIQRK_eTfuUKg" },
-      { label: "孫悟空天宮大乱", id: "1k-ltwOL5kYtVs4GYlw_rX1fz754Sbnb3", aspect: "1:1" },
-      { label: "神奈川の海", id: "1wsMaaUlKJy8_TAy57728x8g6DEA1xYAD" }
-    ],
-    driveUrl: "https://drive.google.com/drive/folders/10v_A-6-BgyHXJktfnqycuKTNan_QJG-t",
-    files: ["パチンコ 1.mp4", "パチンコ 2.mp4", "孫悟空天宮大乱.mp4", "神奈川の海.mp4"]
-  },
-  {
-    id: "kamen-rider-vfx",
-    track: "vfx",
-    year: "2025",
-    client: "Tokusatsu VFX Showcase",
+    client: "Tokusatsu & Japan VFX",
     badge: "VFX REEL",
     accent: "teal",
     thumbnail: "assets/ryuki-thumb.jpg",
     title: {
-      vi: "Kamen Rider Ryuki - VFX Compositing",
-      jp: "仮面ライダー龍騎 - VFXコンポジット",
-      en: "Kamen Rider Ryuki - VFX Compositing"
+      vi: "Kamen Rider Ryuki & Japanese VFX",
+      jp: "仮面ライダー龍騎・和風VFXコンポジット",
+      en: "Kamen Rider Ryuki & Japanese VFX"
     },
     summary: {
-      vi: "Thực hiện kỹ xảo biến hình, ánh sáng năng lượng và ghép cảnh hành động phong cách Tokusatsu Nhật Bản.",
-      jp: "日本の特撮スタイルを取り入れた変身エフェクト・エネルギー光線・アクション合成。",
-      en: "Tokusatsu-inspired transformation VFX, energy compositing, and dynamic lighting passes."
+      vi: "Kỹ xảo biến hình Tokusatsu (Kamen Rider Ryuki), hiệu ứng năng lượng và cảnh quan VFX Nhật Bản (孫悟空天宮大乱, 神奈川の海).",
+      jp: "特撮変身エフェクト（仮面ライダー龍騎）をはじめ、エネルギー光線・アクション合成・和風VFX（孫悟空天宮大乱・神奈川の海）を統合したリール。",
+      en: "Tokusatsu transformation VFX (Kamen Rider Ryuki), energy compositing, and Japanese VFX sequences (孫悟空天宮大乱, 神奈川の海)."
     },
     jobDesc: {
-      vi: "Tracking chuyển động camera, rotoscope chủ thể, tạo hiệu ứng vòng sáng năng lượng/gương vỡ đặc trưng của dòng phim Tokusatsu và cân màu điện ảnh.",
-      jp: "実写素材へのカメラトラッキング、ロトスコープ、特撮特有のミラー・エネルギー光輪エフェクト生成、およびシネマティックなカラーグレーディングを実施しました。",
-      en: "Camera motion tracking, subject rotoscoping, custom mirror/energy ring VFX generation, and cinematic color grading."
+      vi: "Tracking chuyển động camera, rotoscope chủ thể, tạo hiệu ứng vòng sáng năng lượng/gương vỡ đặc trưng của dòng phim Tokusatsu, ghép particle và cân màu điện ảnh.",
+      jp: "実写素材へのカメラトラッキング、ロトスコープ、特撮特有のミラー・エネルギー光輪エフェクト生成、パーティクル合成、およびシネマティックなカラーグレーディングを実施しました。",
+      en: "Camera motion tracking, subject rotoscoping, custom mirror/energy ring VFX generation, particle compositing, and cinematic color grading."
     },
-    role: { vi: "VFX Compositor", jp: "VFXコンポジター", en: "VFX Compositor" },
+    role: { vi: "Lead VFX & Compositor", jp: "リードVFX・コンポジター", en: "Lead VFX & Compositor" },
     tools: ["After Effects", "Compositing", "Color Grading"],
-    driveVideoId: "1doywh_J_m6PaH0uVGKe10a5g63_HQneT",
-    aspect: "9:16",
+    driveVideos: [
+      { label: "Kamen Rider Ryuki", id: "1doywh_J_m6PaH0uVGKe10a5g63_HQneT", aspect: "9:16" },
+      { label: "孫悟空天宮大乱", id: "1k-ltwOL5kYtVs4GYlw_rX1fz754Sbnb3", aspect: "1:1" },
+      { label: "神奈川の海", id: "1wsMaaUlKJy8_TAy57728x8g6DEA1xYAD" }
+    ],
     driveUrl: "https://drive.google.com/drive/folders/10v_A-6-BgyHXJktfnqycuKTNan_QJG-t",
-    files: ["kamen rider ryuki.mp4"]
+    files: ["kamen rider ryuki.mp4", "孫悟空天宮大乱.mp4", "神奈川の海.mp4"]
   },
   {
     id: "bitget-motion",
@@ -628,39 +596,69 @@ const PROJECTS = [
     files: ["$HYPER Rebrand Video.mp4", "CoinFlip.mp4", "CoinFlip Video #2.mp4", "The Builder Awakens.mp4"]
   },
   {
-    id: "ai-japan-industrial",
+    id: "setsubi-pro-ai",
     track: "ai",
     year: "2025",
-    client: "Setsubi Pro & Construction AI",
+    client: "Setsubi Pro (設備プロ)",
     badge: "JP CLIENT AI",
     accent: "gold",
     thumbnail: "assets/aijp-thumb.jpg",
     title: {
-      vi: "設備プロ (Setsubi Pro) & Construction Timelapse",
-      jp: "設備プロ & 建設タイムラプス (AI制作)",
-      en: "Setsubi Pro & Construction AI Timelapses"
+      vi: "設備プロ (Setsubi Pro) - AI Commercial",
+      jp: "設備プロ (Setsubi Pro) - AIプロモーション映像",
+      en: "Setsubi Pro - AI Commercial"
     },
     summary: {
-      vi: "Video quảng cáo doanh nghiệp thiết bị Nhật Bản (設備プロ) và chuỗi timelapse kiến trúc ứng dụng AI.",
-      jp: "日本の設備関連企業向けプロモーション映像およびAI活用による建築タイムラプスシリーズ。",
-      en: "Japanese industrial promo videos (Setsubi Pro) and AI-generated architectural construction timelapses."
+      vi: "Video quảng cáo doanh nghiệp thiết bị Nhật Bản (設備プロ) ứng dụng AI kết hợp hậu kỳ và lời thoại tiếng Nhật.",
+      jp: "日本の設備関連企業「設備プロ」向けAI活用プロモーション映像シリーズ。",
+      en: "Japanese industrial service commercial spots (Setsubi Pro) crafted with AI workflows and post-production."
     },
     jobDesc: {
-      vi: "Làm việc trực tiếp bằng tiếng Nhật với doanh nghiệp kỹ thuật/xây dựng, tạo chuỗi video timelapse công trình từ đất trống đến hoàn thiện và TVC giới thiệu dịch vụ 設備プロ.",
-      jp: "日本の設備・建設系クライアントと日本語で直接連携し、更地から完成までの建築タイムラプス映像および「設備プロ」サービス紹介CMを制作しました。",
-      en: "Collaborated directly in Japanese with engineering clients to produce ground-to-completion AI construction timelapses and Setsubi Pro service promos."
+      vi: "Làm việc trực tiếp bằng tiếng Nhật với doanh nghiệp kỹ thuật 設備プロ, dựng chuỗi video ngắn dọc 9:16 giới thiệu dịch vụ thiết bị & quy trình vận hành.",
+      jp: "日本の設備系クライアント「設備プロ」と日本語で直接連携し、サービス紹介用の縦型9:16プロモーション映像を制作しました。",
+      en: "Collaborated directly in Japanese with Setsubi Pro to produce vertical 9:16 AI service promo videos."
     },
     role: { vi: "AI Video Producer & JP Bridge", jp: "AI映像プロデューサー・日越ブリッジ", en: "AI Video Producer & JP Bridge" },
     tools: ["Higgsfield AI", "After Effects", "Japanese"],
     driveVideos: [
       { label: "設備プロ 1", id: "1C8hGjqQvZwW938b99FQ-3SVj4XSBXqBO", aspect: "9:16" },
-      { label: "設備プロ 2", id: "1H-aJ_aiwFmgqpRAZRvQAJdZvHGuaj4CO", aspect: "9:16" },
+      { label: "設備プロ 2", id: "1H-aJ_aiwFmgqpRAZRvQAJdZvHGuaj4CO", aspect: "9:16" }
+    ],
+    driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
+    files: ["設備プロ 1 260307.mp4", "設備プロ 2.mp4"]
+  },
+  {
+    id: "construction-ai",
+    track: "ai",
+    year: "2025",
+    client: "Construction AI Series",
+    badge: "AI TIMELAPSE",
+    accent: "teal",
+    thumbnail: "assets/construction-thumb.jpg",
+    title: {
+      vi: "Construction Timelapse (AI Architecture)",
+      jp: "建設タイムラプス (AI建築映像)",
+      en: "Construction Timelapse (AI Architecture)"
+    },
+    summary: {
+      vi: "Chuỗi video timelapse kiến trúc ứng dụng AI mô phỏng quá trình thi công công trình từ đất trống đến hoàn thiện.",
+      jp: "更地から完成までの建築施工プロセスをAIで再現したタイムラプス映像シリーズ。",
+      en: "AI-generated architectural construction timelapse series transforming empty lots into finished structures."
+    },
+    jobDesc: {
+      vi: "Thiết lập chuỗi keyframe tiến độ xây dựng, điều khiển chuyển động camera ổn định bằng AI và hậu kỳ ghép nhịp chuyển cảnh mượt mà.",
+      jp: "施工段階ごとのキーフレーム設計とAIカメラ制御を行い、滑らかな建築タイムラプス映像として仕上げました。",
+      en: "Designed staged construction keyframes, controlled camera continuity with AI, and edited seamless timelapse transitions."
+    },
+    role: { vi: "AI Video Producer", jp: "AI映像プロデューサー", en: "AI Video Producer" },
+    tools: ["Higgsfield AI", "After Effects", "Premiere Pro"],
+    driveVideos: [
       { label: "Timelapse 1", id: "1Gyz41AIH1tg3e3lQ4DbXDxWZqHirjt5G" },
       { label: "Timelapse 2", id: "1uCx8qN5cycBGt6Jx2nS02p30wbgZxMpj" },
       { label: "Timelapse 3", id: "1hSzipALAegU4sbgCqENQWGJOxUGHB_9E" }
     ],
     driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
-    files: ["設備プロ 1 260307.mp4", "設備プロ 2.mp4", "Construction Timelapse 1.mp4", "Construction Timelapse 2.mp4", "Construction Timelapse 3.mp4"]
+    files: ["Construction Timelapse 1.mp4", "Construction Timelapse 2.mp4", "Construction Timelapse 3.mp4"]
   },
   {
     id: "mech-bay-3d",
@@ -725,7 +723,13 @@ const PROJECTS = [
     client: "Real-time Environment Art",
     badge: "BLENDER + UNITY",
     accent: "teal",
-    thumbnail: "assets/interior-thumb.jpg",
+    thumbnail: "assets/interior-thumb.jpg?v=20261230v3",
+    gallery: [
+      { label: "Full Dashboard", src: "assets/interior-thumb.jpg?v=20261230v3" },
+      { label: "Driver Cockpit", src: "assets/interior-1.jpg" },
+      { label: "Steering & EV UI", src: "assets/interior-2.jpg" },
+      { label: "Cabin Trim", src: "assets/interior-4.jpg" }
+    ],
     title: {
       vi: "Car Interior Visualization (Real-time 3D)",
       jp: "車内空間ビジュアライゼーション (リアルタイム3D)",
@@ -756,7 +760,7 @@ const PROJECTS = [
     thumbnail: "assets/storyboard-thumb.jpg",
     title: {
       vi: "Commercial & Animation Storyboards",
-      jp: "CM・アニメーション 絵コンテ集",
+      jp: "絵コンテ (Ekonte) コレクション",
       en: "Commercial & Animation Storyboards"
     },
     summary: {
@@ -852,6 +856,35 @@ const PROJECTS = [
     tools: ["Illustrator", "Photoshop"],
     driveUrl: "https://drive.google.com/drive/folders/1MO9fqGVeGb4hJlRllycTpyy4xUfBWmXT",
     files: ["LeVanCan_Portfolio_2026.pdf (Page 10)"]
+  },
+  {
+    id: "ichi-animation",
+    track: "animation",
+    year: "2025",
+    client: "ICHI Project",
+    badge: "ANIMATION",
+    accent: "teal",
+    thumbnail: "assets/ichi-thumb.jpg",
+    title: {
+      vi: "ICHI - Character Animation",
+      jp: "ICHI - キャラクターアニメーション",
+      en: "ICHI - Character Animation"
+    },
+    summary: {
+      vi: "Dự án diễn hoạt nhân vật ICHI với chuyển động mượt mà và nhịp dựng giàu cảm xúc.",
+      jp: "滑らかな動きと感情豊かな演出で仕上げたキャラクターアニメーション「ICHI」。",
+      en: "Character animation showcase ICHI with expressive motion and refined compositing."
+    },
+    jobDesc: {
+      vi: "Diễn hoạt nhân vật 2D/Live2D, xử lý lip-sync, ánh sáng và hậu kỳ hoàn chỉnh cho dự án ICHI.",
+      jp: "2D/Live2Dキャラクターアニメーション、リップシンク、ライティング・コンポジットを一貫して担当しました。",
+      en: "2D/Live2D character animation, lip-sync, lighting, and final compositing for ICHI."
+    },
+    role: { vi: "2D Animator & Compositor", jp: "2Dアニメーター・コンポジター", en: "2D Animator & Compositor" },
+    tools: ["After Effects", "Live2D", "Premiere Pro"],
+    driveVideoId: "1pj_LeJuneGUp1XMDVsQt24at435SKddO",
+    driveUrl: "https://drive.google.com/drive/folders/1-9ZtYS3JW5nalzNXWt4itlYVeS-nqIVw",
+    files: ["ICHI.mp4"]
   }
 ];
 

@@ -280,12 +280,13 @@
 
       const hasDriveVideo = Boolean(proj.driveVideoId || (proj.driveVideos && proj.driveVideos.length));
       const hasDriveDocs = Boolean(proj.driveDocs && proj.driveDocs.length);
+      const hasVideo = Boolean(proj.youtubeId || hasDriveVideo);
       if (proj.thumbnail) {
         mediaHtml = `
           <div class="card-video-wrap">
             <div class="card-thumb-poster">
               <img src="${proj.thumbnail}" alt="${proj.title[window.currentLang]}" loading="lazy" />
-              <span class="poster-play-btn">▶</span>
+              ${hasVideo ? '<span class="poster-play-btn">▶</span>' : ""}
             </div>
           </div>
         `;
