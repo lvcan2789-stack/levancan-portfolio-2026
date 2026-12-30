@@ -521,6 +521,13 @@ button {
     width: 100%;
     max-width: 100%;
   }
+  .modal-gallery-main,
+  .modal-gallery-main img {
+    max-height: 320px;
+  }
+  .modal-gal-thumb {
+    flex: 0 0 82px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -4116,29 +4123,87 @@ body.intro-locked {
 }
 
 .modal-gallery-main {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  min-height: 200px;
+  max-height: 440px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: #0a0a0c;
   margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .modal-gallery-main img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
   display: block;
+  pointer-events: none;
+}
+
+.gal-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(12, 12, 15, 0.78);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gal-nav-btn:hover {
+  background: rgba(217, 56, 41, 0.92);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gal-prev { left: 10px; }
+.gal-next { right: 10px; }
+
+.gal-counter {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(12, 12, 15, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #f4f1ea;
+  z-index: 3;
 }
 
 .modal-gallery-strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
   gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
 }
 
 .modal-gal-thumb {
+  flex: 0 0 92px;
+  scroll-snap-align: start;
   padding: 0;
   border-radius: 6px;
   border: 1.5px solid rgba(255, 255, 255, 0.16);

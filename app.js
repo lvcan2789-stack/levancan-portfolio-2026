@@ -613,17 +613,23 @@
       const thumbsHtml = items
         .map(
           (item, idx) => `
-            <button type="button" class="modal-gal-thumb ${idx === 0 ? "active" : ""}" data-gal-src="${item.src}" title="${item.label}">
+            <button type="button" class="modal-gal-thumb ${idx === 0 ? "active" : ""}" data-gal-idx="${idx}" data-gal-src="${item.src}" title="${item.label}">
               <img src="${item.src}" alt="${item.label}" loading="lazy" />
               <span>${item.label}</span>
             </button>
           `
         )
         .join("");
+      const navHtml = items.length > 1
+        ? `<button type="button" class="gal-nav-btn gal-prev" id="galPrevBtn" aria-label="Previous image">‹</button>
+           <button type="button" class="gal-nav-btn gal-next" id="galNextBtn" aria-label="Next image">›</button>
+           <span class="gal-counter" id="galCounter">1 / ${items.length}</span>`
+        : "";
       return `
         <div class="modal-gallery-stage ${proj.theme === "pop-punk" ? "is-pop-punk-stage" : proj.theme === "ryokan" ? "is-ryokan-stage" : ""}">
-          <div class="modal-gallery-main">
+          <div class="modal-gallery-main" id="modalGalleryMain">
             <img id="modalGalleryMainImg" src="${items[0].src}" alt="${items[0].label}" />
+            ${navHtml}
           </div>
           <div class="modal-gallery-strip">${thumbsHtml}</div>
         </div>
@@ -793,14 +799,55 @@
         copyShareUrl(shareUrl, modalShareBtn, t("modal.share"));
       });
     }
-    modalBody.querySelectorAll(".modal-gal-thumb").forEach((thumb) => {
-      thumb.addEventListener("click", () => {
-        const mainImg = document.getElementById("modalGalleryMainImg");
-        if (mainImg) mainImg.src = thumb.dataset.galSrc;
-        modalBody.querySelectorAll(".modal-gal-thumb").forEach((tEl) => tEl.classList.remove("active"));
-        thumb.classList.add("active");
-      });
+    const galThumbs = Array.from(modalBody.querySelectorAll(".modal-gal-thumb"));
+    let galIdx = 0;
+    const setGalleryIndex = (nextIdx) => {
+      if (!galThumbs.length) return;
+      galIdx = (nextIdx + galThumbs.length) % galThumbs.length;
+      const targetThumb = galThumbs[galIdx];
+      const mainImg = document.getElementById("modalGalleryMainImg");
+      const counter = document.getElementById("galCounter");
+      if (mainImg) {
+        mainImg.src = targetThumb.dataset.galSrc;
+        mainImg.alt = targetThumb.title || "";
+      }
+      if (counter) counter.textContent = `${galIdx + 1} / ${galThumbs.length}`;
+      galThumbs.forEach((tEl, i) => tEl.classList.toggle("active", i === galIdx));
+      if (targetThumb.scrollIntoView) {
+        targetThumb.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      }
+    };
+
+    galThumbs.forEach((thumb, idx) => {
+      thumb.addEventListener("click", () => setGalleryIndex(idx));
     });
+
+    const galPrev = document.getElementById("galPrevBtn");
+    const galNext = document.getElementById("galNextBtn");
+    if (galPrev) galPrev.addEventListener("click", () => setGalleryIndex(galIdx - 1));
+    if (galNext) galNext.addEventListener("click", () => setGalleryIndex(galIdx + 1));
+
+    const galMain = document.getElementById("modalGalleryMain");
+    if (galMain && galThumbs.length > 1) {
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+      galMain.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      galMain.addEventListener("touchend", (e) => {
+        if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          setGalleryIndex(dx < 0 ? galIdx + 1 : galIdx - 1);
+        }
+      }, { passive: true });
+    }
     const mountDriveIframe = (driveId, autoplay) => {
       const wrap = document.getElementById("modalEmbedWrap");
       if (!wrap) return;
