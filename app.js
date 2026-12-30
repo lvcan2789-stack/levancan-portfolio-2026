@@ -278,6 +278,7 @@
       const comingLabel = t("card.comingSoon");
       let mediaHtml = "";
 
+      const hasDriveVideo = Boolean(proj.driveVideoId || (proj.driveVideos && proj.driveVideos.length));
       if (proj.thumbnail) {
         mediaHtml = `
           <div class="card-video-wrap">
@@ -296,7 +297,7 @@
             </div>
           </div>
         `;
-      } else if (proj.driveVideoId) {
+      } else if (hasDriveVideo) {
         mediaHtml = `
           <div class="card-video-wrap">
             <div class="card-video-poster">
@@ -318,7 +319,7 @@
         `;
       }
 
-      const ytTag = proj.youtubeId || proj.driveVideoId ? "▶ XEM VIDEO & QUY TRÌNH" : "CASE STUDY ↗";
+      const ytTag = proj.youtubeId || hasDriveVideo ? "▶ XEM VIDEO & QUY TRÌNH" : "CASE STUDY ↗";
       card.innerHTML = `
         <div>
           <div class="card-top">
@@ -597,6 +598,23 @@
             allowfullscreen></iframe>
         </div>
       `;
+    } else if (proj.driveVideos && proj.driveVideos.length) {
+      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
+      const switcherHtml =
+        proj.driveVideos.length > 1
+          ? `<div class="modal-video-switcher">${proj.driveVideos
+              .map(
+                (v, idx) =>
+                  `<button type="button" class="modal-vid-pill ${idx === 0 ? "active" : ""}" data-drive-id="${v.id}">${v.label}</button>`
+              )
+              .join("")}</div>`
+          : "";
+      embedHtml = `
+        <div class="embed-wrap">
+          <iframe id="modalDriveIframe" src="https://drive.google.com/file/d/${proj.driveVideos[0].id}/preview" title="${proj.title[lang]}" allow="autoplay" allowfullscreen></iframe>
+        </div>
+        ${switcherHtml}
+      `;
     } else if (proj.driveVideoId) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
@@ -698,6 +716,14 @@
     `;
 
     document.getElementById("innerCloseBtn").addEventListener("click", closeModal);
+    modalBody.querySelectorAll(".modal-vid-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const frame = document.getElementById("modalDriveIframe");
+        if (frame) frame.src = `https://drive.google.com/file/d/${pill.dataset.driveId}/preview`;
+        modalBody.querySelectorAll(".modal-vid-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+      });
+    });
     modalOverlay.classList.add("open");
     modalOverlay.setAttribute("aria-hidden", "false");
   }
