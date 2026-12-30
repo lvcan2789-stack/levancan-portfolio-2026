@@ -517,8 +517,9 @@ button {
 }
 
 @media (max-width: 720px) {
-  .modal-video-col .embed-wrap:not(.is-vertical):not(.is-square):not(.is-doc) {
-    min-height: 210px;
+  .modal-video-col .embed-wrap {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -2576,6 +2577,7 @@ button {
   max-width: 1040px;
   max-height: 90vh;
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-lg);
@@ -3958,6 +3960,12 @@ body.intro-locked {
   grid-template-columns: 1.15fr 0.85fr;
   gap: 24px;
   align-items: start;
+}
+
+.modal-video-col,
+.modal-process-col {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .modal-video-col .embed-wrap {

@@ -649,7 +649,6 @@
     };
 
     if (proj.youtubeId) {
-      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
         <div class="embed-wrap">
           <iframe src="https://www.youtube.com/embed/${proj.youtubeId}?rel=0"
@@ -660,7 +659,6 @@
         ${proj.gallery && proj.gallery.length ? buildGalleryStage(proj.gallery) : ""}
       `;
     } else if (proj.driveVideos && proj.driveVideos.length) {
-      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       const firstAspect = proj.driveVideos[0].aspect || proj.aspect || "16:9";
       const aspectClass = firstAspect === "9:16" ? "is-vertical" : firstAspect === "1:1" ? "is-square" : "";
       const switcherHtml =
@@ -677,7 +675,6 @@
         ${switcherHtml}
       `;
     } else if (proj.driveVideoId) {
-      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       const aspectClass = proj.aspect === "9:16" ? "is-vertical" : proj.aspect === "1:1" ? "is-square" : "";
       embedHtml = buildDriveEmbed(proj.driveVideoId, aspectClass, proj.title[lang]);
     } else if (proj.driveDocs && proj.driveDocs.length) {
@@ -695,7 +692,6 @@
         ${switcherHtml}
       `;
     } else if (proj.drivePreviewUrl) {
-      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
         <div class="embed-wrap">
           <iframe src="${proj.drivePreviewUrl}" title="Showreel 2026" allow="autoplay" allowfullscreen></iframe>
