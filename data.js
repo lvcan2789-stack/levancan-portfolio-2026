@@ -409,6 +409,7 @@ const PROJECTS = [
     client: "Họa Sĩ Giấu Mặt & ICHI",
     badge: "SERIES",
     accent: "vermilion",
+    thumbnail: "assets/ichi-thumb.jpg",
     title: {
       vi: "Họa Sĩ Giấu Mặt & ICHI Animation",
       jp: "Họa Sĩ Giấu Mặt & ICHI アニメ",
@@ -505,6 +506,7 @@ const PROJECTS = [
     client: "Bitget Wallet",
     badge: "FINTECH / WEB3",
     accent: "gold",
+    thumbnail: "assets/bitget-thumb.jpg",
     title: {
       vi: "Bitget Wallet - Product Motion Videos",
       jp: "Bitget Wallet - プロダクトモーション",
@@ -537,6 +539,7 @@ const PROJECTS = [
     client: "Korean Client",
     badge: "KOREA • MOTION",
     accent: "teal",
+    thumbnail: "assets/accepted-thumb.jpg",
     title: {
       vi: "Accepted (Motion Graphic)",
       jp: "Accepted (モーショングラフィックス)",
@@ -565,6 +568,7 @@ const PROJECTS = [
     client: "Real Estate Promo",
     badge: "COMMERCIAL",
     accent: "vermilion",
+    thumbnail: "assets/bds-thumb.jpg",
     title: {
       vi: "BĐS Lô đất Tôn Thất Sơn - Motion & Edit",
       jp: "不動産プロモーション映像 (Tôn Thất Sơn)",
@@ -596,6 +600,7 @@ const PROJECTS = [
     client: "Web3 & Creative AI",
     badge: "AI COMMERCIAL",
     accent: "teal",
+    thumbnail: "assets/aiweb3-thumb.jpg",
     title: {
       vi: "$HYPER Rebrand, CoinFlip & The Builder Awakens",
       jp: "$HYPER・CoinFlip・The Builder Awakens (AI映像)",
@@ -629,6 +634,7 @@ const PROJECTS = [
     client: "Setsubi Pro & Construction AI",
     badge: "JP CLIENT AI",
     accent: "gold",
+    thumbnail: "assets/aijp-thumb.jpg",
     title: {
       vi: "設備プロ (Setsubi Pro) & Construction Timelapse",
       jp: "設備プロ & 建設タイムラプス (AI制作)",
@@ -719,6 +725,7 @@ const PROJECTS = [
     client: "Real-time Environment Art",
     badge: "BLENDER + UNITY",
     accent: "teal",
+    thumbnail: "assets/interior-thumb.jpg",
     title: {
       vi: "Car Interior Visualization (Real-time 3D)",
       jp: "車内空間ビジュアライゼーション (リアルタイム3D)",
@@ -746,6 +753,7 @@ const PROJECTS = [
     client: "Bitget & YouTube Animation",
     badge: "6 STORYBOARDS",
     accent: "gold",
+    thumbnail: "assets/storyboard-thumb.jpg",
     title: {
       vi: "Commercial & Animation Storyboards",
       jp: "CM・アニメーション 絵コンテ集",
