@@ -279,6 +279,7 @@
       let mediaHtml = "";
 
       const hasDriveVideo = Boolean(proj.driveVideoId || (proj.driveVideos && proj.driveVideos.length));
+      const hasDriveDocs = Boolean(proj.driveDocs && proj.driveDocs.length);
       if (proj.thumbnail) {
         mediaHtml = `
           <div class="card-video-wrap">
@@ -303,7 +304,17 @@
             <div class="card-video-poster">
               <span class="poster-play-btn">▶</span>
               <span class="coming-badge">VIDEO READY</span>
-              <span class="poster-caption">${proj.files.length} FILE${proj.files.length > 1 ? "S" : ""} • DRIVE</span>
+              <span class="poster-caption">${proj.files.length} VIDEO${proj.files.length > 1 ? "S" : ""}</span>
+            </div>
+          </div>
+        `;
+      } else if (hasDriveDocs) {
+        mediaHtml = `
+          <div class="card-video-wrap">
+            <div class="card-video-poster">
+              <span class="poster-play-btn">📖</span>
+              <span class="coming-badge">STORYBOARD READY</span>
+              <span class="poster-caption">${proj.driveDocs.length} DECKS</span>
             </div>
           </div>
         `;
@@ -313,13 +324,13 @@
             <div class="card-video-poster">
               <span class="poster-play-btn">▶</span>
               <span class="coming-badge">${comingLabel}</span>
-              <span class="poster-caption">${proj.files.length} FILE${proj.files.length > 1 ? "S" : ""} • DRIVE</span>
+              <span class="poster-caption">${proj.files.length} FILE${proj.files.length > 1 ? "S" : ""}</span>
             </div>
           </div>
         `;
       }
 
-      const ytTag = proj.youtubeId || hasDriveVideo ? "▶ XEM VIDEO & QUY TRÌNH" : "CASE STUDY ↗";
+      const ytTag = proj.youtubeId || hasDriveVideo ? "▶ XEM VIDEO & QUY TRÌNH" : hasDriveDocs ? "📖 XEM STORYBOARD" : "CASE STUDY ↗";
       card.innerHTML = `
         <div>
           <div class="card-top">
@@ -625,6 +636,20 @@
           <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview" title="${proj.title[lang]}" allow="autoplay" allowfullscreen></iframe>
         </div>
       `;
+    } else if (proj.driveDocs && proj.driveDocs.length) {
+      const switcherHtml = `
+        <div class="modal-video-switcher">${proj.driveDocs
+          .map(
+            (d, idx) =>
+              `<button type="button" class="modal-vid-pill ${idx === 0 ? "active" : ""}" data-drive-id="${d.id}" data-aspect="doc">${d.label}</button>`
+          )
+          .join("")}</div>`;
+      embedHtml = `
+        <div class="embed-wrap is-doc" id="modalEmbedWrap">
+          <iframe id="modalDriveIframe" src="https://drive.google.com/file/d/${proj.driveDocs[0].id}/preview" title="${proj.title[lang]}" allowfullscreen></iframe>
+        </div>
+        ${switcherHtml}
+      `;
     } else if (proj.drivePreviewUrl) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
@@ -713,8 +738,7 @@
       </div>
 
       <div class="modal-actions-row">
-        <a href="${proj.driveUrl}" target="_blank" rel="noopener" class="btn btn-primary">${t("modal.openFolder")}</a>
-        <button type="button" class="btn btn-ghost" id="innerCloseBtn">${t("modal.close")}</button>
+        <button type="button" class="btn btn-primary" id="innerCloseBtn">${t("modal.close")}</button>
       </div>
     `;
 

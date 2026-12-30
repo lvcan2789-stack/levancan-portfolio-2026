@@ -3848,6 +3848,11 @@ body.intro-locked {
   margin-right: auto;
 }
 
+.modal-video-col .embed-wrap.is-doc {
+  aspect-ratio: 4 / 3;
+  min-height: 410px;
+}
+
 .modal-video-switcher {
   display: flex;
   flex-wrap: wrap;
