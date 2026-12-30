@@ -148,7 +148,7 @@
 
       const outer = new THREE.Mesh(
         new THREE.BoxGeometry(0.76, 0.76, 0.76),
-        new THREE.MeshBasicMaterial({ color: 0x181715, wireframe: true })
+        new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true })
       );
       g.add(outer);
 
@@ -285,11 +285,11 @@
 
     const outerRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.72, 0.015, 10, 84),
-      new THREE.MeshBasicMaterial({ color: 0x181715, transparent: true, opacity: 0.22 })
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 })
     );
     outerDialGroup.add(outerRing);
 
-    const tickMat = new THREE.MeshBasicMaterial({ color: 0x181715, transparent: true, opacity: 0.35 });
+    const tickMat = new THREE.MeshBasicMaterial({ color: 0xd4d4dc, transparent: true, opacity: 0.45 });
     for (let i = 0; i < 24; i++) {
       const ang = (i / 24) * Math.PI * 2;
       const isMajor = i % 6 === 0;
@@ -317,7 +317,7 @@
       ]);
       const spoke = new THREE.Line(
         spokeGeo,
-        new THREE.LineBasicMaterial({ color: 0x181715, transparent: true, opacity: 0.22 })
+        new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 })
       );
       rootGroup.add(spoke);
 

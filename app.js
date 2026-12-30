@@ -886,6 +886,7 @@
 
   initVinylIntro();
   initFloatingMiniPlayer();
+  initDarkSparkles();
   applyLanguage(window.currentLang);
   observeReveals();
 })();
