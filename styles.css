@@ -1702,6 +1702,7 @@ button {
 .about-photo-col {
   position: sticky;
   top: 92px;
+  margin-top: 204px;
 }
 
 .studio-photo-card {
@@ -3998,5 +3999,6 @@ body.intro-locked {
 @media (max-width: 980px) {
   .about-photo-col {
     position: static;
+    margin-top: 0;
   }
 }
