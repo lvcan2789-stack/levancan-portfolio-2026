@@ -581,7 +581,8 @@
     });
   }
 
-  document.getElementById("openShowreelBtn").addEventListener("click", openShowreelModal);
+  const openShowreelBtn = document.getElementById("openShowreelBtn");
+  if (openShowreelBtn) openShowreelBtn.addEventListener("click", openShowreelModal);
   modalClose.addEventListener("click", closeModal);
   modalOverlay.addEventListener("click", (e) => {
     if (e.target === modalOverlay) closeModal();
