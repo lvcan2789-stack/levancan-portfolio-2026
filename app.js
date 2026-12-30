@@ -600,25 +600,28 @@
       `;
     } else if (proj.driveVideos && proj.driveVideos.length) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
+      const firstAspect = proj.driveVideos[0].aspect || proj.aspect || "16:9";
+      const aspectClass = firstAspect === "9:16" ? "is-vertical" : firstAspect === "1:1" ? "is-square" : "";
       const switcherHtml =
         proj.driveVideos.length > 1
           ? `<div class="modal-video-switcher">${proj.driveVideos
               .map(
                 (v, idx) =>
-                  `<button type="button" class="modal-vid-pill ${idx === 0 ? "active" : ""}" data-drive-id="${v.id}">${v.label}</button>`
+                  `<button type="button" class="modal-vid-pill ${idx === 0 ? "active" : ""}" data-drive-id="${v.id}" data-aspect="${v.aspect || proj.aspect || "16:9"}">${v.label}</button>`
               )
               .join("")}</div>`
           : "";
       embedHtml = `
-        <div class="embed-wrap">
+        <div class="embed-wrap ${aspectClass}" id="modalEmbedWrap">
           <iframe id="modalDriveIframe" src="https://drive.google.com/file/d/${proj.driveVideos[0].id}/preview" title="${proj.title[lang]}" allow="autoplay" allowfullscreen></iframe>
         </div>
         ${switcherHtml}
       `;
     } else if (proj.driveVideoId) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
+      const aspectClass = proj.aspect === "9:16" ? "is-vertical" : proj.aspect === "1:1" ? "is-square" : "";
       embedHtml = `
-        <div class="embed-wrap">
+        <div class="embed-wrap ${aspectClass}" id="modalEmbedWrap">
           <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview" title="${proj.title[lang]}" allow="autoplay" allowfullscreen></iframe>
         </div>
       `;
@@ -719,7 +722,13 @@
     modalBody.querySelectorAll(".modal-vid-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         const frame = document.getElementById("modalDriveIframe");
+        const wrap = document.getElementById("modalEmbedWrap");
         if (frame) frame.src = `https://drive.google.com/file/d/${pill.dataset.driveId}/preview`;
+        if (wrap) {
+          const asp = pill.dataset.aspect || "16:9";
+          wrap.classList.toggle("is-vertical", asp === "9:16");
+          wrap.classList.toggle("is-square", asp === "1:1");
+        }
         modalBody.querySelectorAll(".modal-vid-pill").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
       });

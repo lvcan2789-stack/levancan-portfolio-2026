@@ -387,11 +387,11 @@ const PROJECTS = [
     role: { vi: "Animator & Editor", jp: "アニメーター・編集", en: "Animator & Editor" },
     tools: ["After Effects", "Premiere Pro", "AI Dance"],
     driveVideos: [
-      { label: "Ep 01: Hamburger", id: "1xlMCLlWkFW8lMTJD-LVr6fyNstOF4G4P" },
-      { label: "Ep 02: AI Dance", id: "1gRGtQH5wYD5y8j3XYWP-S8S_7YojAAJN" },
-      { label: "Ep 03: Not Doing Anything", id: "1WPc2sLXGiiUBy-MtttsfRYhlrorD6hbz" },
-      { label: "Ep 04: Preparing Dinner", id: "1ppq03qIj0kCKCZxBuqeLZWldFoK7NVsg" },
-      { label: "Ep 05: Skips Work", id: "1u2GN9WAkRaOEp4FhdQpdnFWdU23BmkB2" }
+      { label: "Ep 01: Hamburger", id: "1xlMCLlWkFW8lMTJD-LVr6fyNstOF4G4P", aspect: "9:16" },
+      { label: "Ep 02: AI Dance", id: "1gRGtQH5wYD5y8j3XYWP-S8S_7YojAAJN", aspect: "9:16" },
+      { label: "Ep 03: Not Doing Anything", id: "1WPc2sLXGiiUBy-MtttsfRYhlrorD6hbz", aspect: "9:16" },
+      { label: "Ep 04: Preparing Dinner", id: "1ppq03qIj0kCKCZxBuqeLZWldFoK7NVsg", aspect: "9:16" },
+      { label: "Ep 05: Skips Work", id: "1u2GN9WAkRaOEp4FhdQpdnFWdU23BmkB2", aspect: "9:16" }
     ],
     driveUrl: "https://drive.google.com/drive/folders/1SPGi8x87RU6UghfX8HB3RmEGa3-6KdyE",
     files: [
@@ -462,7 +462,7 @@ const PROJECTS = [
     driveVideos: [
       { label: "パチンコ 1", id: "10X8bqEQHc2B57qz8k7wtTibv9PpNui67" },
       { label: "パチンコ 2", id: "1x9EVvxx4c1R7B59qdwefIQRK_eTfuUKg" },
-      { label: "孫悟空天宮大乱", id: "1k-ltwOL5kYtVs4GYlw_rX1fz754Sbnb3" },
+      { label: "孫悟空天宮大乱", id: "1k-ltwOL5kYtVs4GYlw_rX1fz754Sbnb3", aspect: "1:1" },
       { label: "神奈川の海", id: "1wsMaaUlKJy8_TAy57728x8g6DEA1xYAD" }
     ],
     driveUrl: "https://drive.google.com/drive/folders/10v_A-6-BgyHXJktfnqycuKTNan_QJG-t",
@@ -494,6 +494,7 @@ const PROJECTS = [
     role: { vi: "VFX Compositor", jp: "VFXコンポジター", en: "VFX Compositor" },
     tools: ["After Effects", "Compositing", "Color Grading"],
     driveVideoId: "1doywh_J_m6PaH0uVGKe10a5g63_HQneT",
+    aspect: "9:16",
     driveUrl: "https://drive.google.com/drive/folders/10v_A-6-BgyHXJktfnqycuKTNan_QJG-t",
     files: ["kamen rider ryuki.mp4"]
   },
@@ -522,9 +523,9 @@ const PROJECTS = [
     role: { vi: "Motion Designer & Storyboarder", jp: "モーションデザイナー・絵コンテ", en: "Motion Designer & Storyboarder" },
     tools: ["After Effects", "Figma", "Illustrator"],
     driveVideos: [
-      { label: "Bitget Wallet Card", id: "1ZGbxF948eUt04Pf3aksZHRnUn1nn8v1O" },
-      { label: "Solana Limit Order", id: "1dVNOd-dpfyz8wDreOuKTIOznqFnYCRg5" },
-      { label: "Demo Final", id: "1XVe2VLLmMwExNaE0cz_AyimNfUfsO28t" }
+      { label: "Bitget Wallet Card", id: "1ZGbxF948eUt04Pf3aksZHRnUn1nn8v1O", aspect: "9:16" },
+      { label: "Solana Limit Order", id: "1dVNOd-dpfyz8wDreOuKTIOznqFnYCRg5", aspect: "9:16" },
+      { label: "Demo Final", id: "1XVe2VLLmMwExNaE0cz_AyimNfUfsO28t", aspect: "9:16" }
     ],
     driveUrl: "https://drive.google.com/drive/folders/1vzlFoFQyEgxenFJMw7ttEb_zKBi8Pjl3",
     files: ["Bitget Wallet Card - Upgrade Your Life.mp4", "Solana Chain Limit Order Video.mp4", "demo_final_0107.mp4"]
@@ -582,8 +583,8 @@ const PROJECTS = [
     role: { vi: "Video Editor & Motion", jp: "映像編集・モーション", en: "Video Editor & Motion" },
     tools: ["Premiere Pro", "After Effects"],
     driveVideos: [
-      { label: "Final Cut", id: "1KPYKyb44Kg2JABBLRkpGoPQY2vr24uDw" },
-      { label: "Original Cut", id: "1HJgVHI4Ft84Rk3pL8qVtsdbu4ggFPn--" }
+      { label: "Final Cut", id: "1KPYKyb44Kg2JABBLRkpGoPQY2vr24uDw", aspect: "9:16" },
+      { label: "Original Cut", id: "1HJgVHI4Ft84Rk3pL8qVtsdbu4ggFPn--", aspect: "9:16" }
     ],
     driveUrl: "https://drive.google.com/drive/folders/1Wm-Eb6ngk0dEWU_JKOw6S4IGwbj8HJKJ",
     files: ["Lô đất Tôn Thất Sơn final.mp4", "Lô đất Tôn Thất Sơn.mp4"]
@@ -646,8 +647,8 @@ const PROJECTS = [
     role: { vi: "AI Video Producer & JP Bridge", jp: "AI映像プロデューサー・日越ブリッジ", en: "AI Video Producer & JP Bridge" },
     tools: ["Higgsfield AI", "After Effects", "Japanese"],
     driveVideos: [
-      { label: "設備プロ 1", id: "1C8hGjqQvZwW938b99FQ-3SVj4XSBXqBO" },
-      { label: "設備プロ 2", id: "1H-aJ_aiwFmgqpRAZRvQAJdZvHGuaj4CO" },
+      { label: "設備プロ 1", id: "1C8hGjqQvZwW938b99FQ-3SVj4XSBXqBO", aspect: "9:16" },
+      { label: "設備プロ 2", id: "1H-aJ_aiwFmgqpRAZRvQAJdZvHGuaj4CO", aspect: "9:16" },
       { label: "Timelapse 1", id: "1Gyz41AIH1tg3e3lQ4DbXDxWZqHirjt5G" },
       { label: "Timelapse 2", id: "1uCx8qN5cycBGt6Jx2nS02p30wbgZxMpj" },
       { label: "Timelapse 3", id: "1hSzipALAegU4sbgCqENQWGJOxUGHB_9E" }
