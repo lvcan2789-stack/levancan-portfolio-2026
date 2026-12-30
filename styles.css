@@ -82,6 +82,12 @@ footer {
   font-family: var(--font-jp-serif);
 }
 
+[data-lang="jp"] .hero-name {
+  font-size: clamp(1.72rem, 3.2vw, 2.82rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
 img {
   display: block;
   max-width: 100%;
