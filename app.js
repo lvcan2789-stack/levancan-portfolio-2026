@@ -766,6 +766,7 @@
 
       <div class="modal-actions-row">
         ${proj.websiteUrl ? `<a class="btn btn-ryokan" href="${proj.websiteUrl}" target="_blank" rel="noopener">${(proj.websiteLabel && proj.websiteLabel[lang]) || "Official Site ↗"}</a>` : ""}
+        <button type="button" class="btn btn-outline-light" id="modalShareBtn">${t("modal.share")}</button>
         <button type="button" class="btn btn-primary" id="innerCloseBtn">${t("modal.close")}</button>
       </div>
     `;
@@ -777,6 +778,13 @@
     }
 
     document.getElementById("innerCloseBtn").addEventListener("click", closeModal);
+    const modalShareBtn = document.getElementById("modalShareBtn");
+    if (modalShareBtn) {
+      modalShareBtn.addEventListener("click", () => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#project=${proj.id}`;
+        copyShareUrl(shareUrl, modalShareBtn, t("modal.share"));
+      });
+    }
     modalBody.querySelectorAll(".modal-gal-thumb").forEach((thumb) => {
       thumb.addEventListener("click", () => {
         const mainImg = document.getElementById("modalGalleryMainImg");
@@ -1156,9 +1164,69 @@
     });
   }
 
+  function copyShareUrl(url, btn, defaultLabel) {
+    const onDone = () => {
+      if (!btn) return;
+      const span = btn.querySelector("span") || btn;
+      span.textContent = t("nav.copied");
+      btn.classList.add("is-copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        span.textContent = defaultLabel;
+        btn.classList.remove("is-copied");
+      }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(onDone).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      onDone();
+    }
+  }
+
+  function initShareButton() {
+    const shareBtn = document.getElementById("shareLinkBtn");
+    if (!shareBtn) return;
+    shareBtn.addEventListener("click", () => {
+      const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+      copyShareUrl(cleanUrl, shareBtn, t("nav.share"));
+    });
+  }
+
+  function initProjectDeepLink() {
+    const hash = window.location.hash || "";
+    if (!hash.startsWith("#project=")) return;
+    const id = hash.slice("#project=".length).trim();
+    const target = PROJECTS.find((p) => p.id === id);
+    if (!target) return;
+    const intro = document.getElementById("vinylIntroOverlay");
+    if (intro) intro.classList.add("is-hidden");
+    document.body.classList.remove("intro-locked");
+    openProjectModal(target);
+  }
+
   initVinylIntro();
   initFloatingMiniPlayer();
   initDarkSparkles();
+  initShareButton();
   applyLanguage(window.currentLang);
+  initProjectDeepLink();
   observeReveals();
 })();

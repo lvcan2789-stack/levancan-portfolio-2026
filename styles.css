@@ -412,6 +412,60 @@ button {
   color: #0A0A0A;
 }
 
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dark);
+  color: var(--ink-main);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.share-btn.is-copied,
+.btn-outline-light.is-copied {
+  border-color: #4a825c;
+  color: #8fd1a6;
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--ink-main);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-light:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+@media (max-width: 640px) {
+  .share-btn span {
+    display: none;
+  }
+  .share-btn {
+    padding: 7px 9px;
+  }
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;
