@@ -526,8 +526,9 @@ const PROJECTS = [
     },
     role: { vi: "Motion Graphic Designer", jp: "モーショングラフィックスデザイナー", en: "Motion Graphic Designer" },
     tools: ["After Effects", "Illustrator", "Premiere Pro"],
-    driveUrl: "https://drive.google.com/drive/folders/1ixqvhwb9jLx2nlNbsv3numy46M0JeE_K",
-    files: ["Accepted - Motion Graphic (Coming Soon)"]
+    driveVideoId: "1CQn_ZFcJi5REl0HpwxRWp7miLGYkL-Ii",
+    driveUrl: "https://drive.google.com/drive/folders/1hEsrTBlyD3cLf3boDU0t2rBxxetwCeIY",
+    files: ["Accepted - Motion Graphic (KO).mp4"]
   },
   {
     id: "bds-ton-that-son",

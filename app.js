@@ -288,6 +288,16 @@
               allowfullscreen></iframe>
           </div>
         `;
+      } else if (proj.driveVideoId) {
+        mediaHtml = `
+          <div class="card-video-wrap" data-stop-card-click="true">
+            <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview"
+              title="${proj.title[window.currentLang]}"
+              loading="lazy"
+              allow="autoplay"
+              allowfullscreen></iframe>
+          </div>
+        `;
       } else if (proj.thumbnail) {
         mediaHtml = `
           <div class="card-video-wrap">
@@ -309,7 +319,7 @@
         `;
       }
 
-      const ytTag = proj.youtubeId ? "▶ YOUTUBE" : "CASE STUDY ↗";
+      const ytTag = proj.youtubeId ? "▶ YOUTUBE" : proj.driveVideoId ? "▶ VIDEO" : "CASE STUDY ↗";
       card.innerHTML = `
         <div>
           <div class="card-top">
@@ -476,6 +486,13 @@
             title="${proj.title[window.currentLang]}"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
+        </div>
+      `;
+    } else if (proj.driveVideoId) {
+      if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
+      embedHtml = `
+        <div class="embed-wrap">
+          <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview" title="${proj.title[window.currentLang]}" allow="autoplay" allowfullscreen></iframe>
         </div>
       `;
     } else if (proj.drivePreviewUrl) {
