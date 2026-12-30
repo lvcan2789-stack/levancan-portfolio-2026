@@ -621,9 +621,15 @@
         )
         .join("");
       const navHtml = items.length > 1
-        ? `<button type="button" class="gal-nav-btn gal-prev" id="galPrevBtn" aria-label="Previous image">‹</button>
-           <button type="button" class="gal-nav-btn gal-next" id="galNextBtn" aria-label="Next image">›</button>
-           <span class="gal-counter" id="galCounter">1 / ${items.length}</span>`
+        ? `<div class="gal-controls-bar">
+             <button type="button" class="gal-nav-btn gal-prev" id="galPrevBtn" aria-label="Previous image">
+               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+             </button>
+             <span class="gal-counter" id="galCounter">1 / ${items.length}</span>
+             <button type="button" class="gal-nav-btn gal-next" id="galNextBtn" aria-label="Next image">
+               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+             </button>
+           </div>`
         : "";
       return `
         <div class="modal-gallery-stage ${proj.theme === "pop-punk" ? "is-pop-punk-stage" : proj.theme === "ryokan" ? "is-ryokan-stage" : ""}">

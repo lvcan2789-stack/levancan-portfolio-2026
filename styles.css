@@ -4149,47 +4149,53 @@ body.intro-locked {
   pointer-events: none;
 }
 
-.gal-nav-btn {
+.gal-controls-bar {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 34px;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(12, 12, 15, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 3;
+}
+
+.gal-nav-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(12, 12, 15, 0.78);
-  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  font-size: 1.25rem;
-  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 3;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .gal-nav-btn:hover {
   background: rgba(217, 56, 41, 0.92);
-  transform: translateY(-50%) scale(1.06);
+  transform: scale(1.06);
 }
 
-.gal-prev { left: 10px; }
-.gal-next { right: 10px; }
-
 .gal-counter {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(12, 12, 15, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0 6px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
+  line-height: 1;
   color: #f4f1ea;
-  z-index: 3;
+  white-space: nowrap;
 }
 
 .modal-gallery-strip {
