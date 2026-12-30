@@ -476,9 +476,9 @@ const PROJECTS = [
     accent: "teal",
     thumbnail: "assets/ryuki-thumb.jpg",
     title: {
-      vi: "Kamen Rider Ryuki & Japanese VFX",
-      jp: "仮面ライダー龍騎・和風VFXコンポジット",
-      en: "Kamen Rider Ryuki & Japanese VFX"
+      vi: "Japanese VFX Collection",
+      jp: "和風VFXコレクション (特撮・映像合成)",
+      en: "Japanese VFX Collection"
     },
     summary: {
       vi: "Kỹ xảo biến hình Tokusatsu (Kamen Rider Ryuki), hiệu ứng năng lượng và cảnh quan VFX Nhật Bản (孫悟空天宮大乱, 神奈川の海).",
@@ -595,105 +595,6 @@ const PROJECTS = [
     files: ["Lô đất Tôn Thất Sơn final.mp4", "Lô đất Tôn Thất Sơn.mp4"]
   },
   {
-    id: "ai-web3-brand",
-    track: "ai",
-    year: "2025",
-    client: "Web3 & Creative AI",
-    badge: "AI COMMERCIAL",
-    accent: "teal",
-    thumbnail: "assets/aiweb3-thumb.jpg",
-    title: {
-      vi: "$HYPER Rebrand, CoinFlip & The Builder Awakens",
-      jp: "$HYPER・CoinFlip・The Builder Awakens (AI映像)",
-      en: "$HYPER Rebrand, CoinFlip & The Builder Awakens"
-    },
-    summary: {
-      vi: "Loạt video thương hiệu Web3 & phim ngắn ý tưởng sản xuất bằng workflow AI kết hợp chỉnh màu, VFX và sound design.",
-      jp: "生成AIワークフローと実務ポスプロ・VFXを組み合わせたWeb3ブランド映像＆コンセプト短編。",
-      en: "Web3 brand films and cinematic concept trailers crafted with AI generation, VFX, and sound design."
-    },
-    jobDesc: {
-      vi: "Xây dựng kịch bản hình ảnh, điều khiển prompt & chuyển động camera trên Higgsfield AI để giữ tính nhất quán nhân vật, sau đó hậu kỳ ghép logo, chỉnh màu điện ảnh và mix SFX.",
-      jp: "Higgsfield AIを用いてカメラワークとキャラクターの一貫性を制御しながら映像生成を行い、後工程でロゴ合成・カラーグレーディング・音響仕上げを実施しました。",
-      en: "Directed visual scripts and camera motion in Higgsfield AI for character consistency, followed by logo compositing, film grading, and SFX mixing."
-    },
-    role: { vi: "AI Creative Director & Editor", jp: "AIクリエイティブディレクター", en: "AI Creative Director & Editor" },
-    tools: ["Higgsfield AI", "After Effects", "Premiere Pro"],
-    driveVideos: [
-      { label: "$HYPER Rebrand", id: "1qst07C0od0C5Rb6LSr8cieRObHhySrNp" },
-      { label: "CoinFlip", id: "1AXGPZx852p3i-lWyJbb17TQaeKCjyihe" },
-      { label: "CoinFlip #2", id: "1ZHr8UGJ86an2He7dTM2DgYMzhhGptMZB" },
-      { label: "The Builder Awakens", id: "1w09fk4ATWs6zlK0gYU59US70em_Kiqu2" }
-    ],
-    driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
-    files: ["$HYPER Rebrand Video.mp4", "CoinFlip.mp4", "CoinFlip Video #2.mp4", "The Builder Awakens.mp4"]
-  },
-  {
-    id: "setsubi-pro-ai",
-    track: "ai",
-    year: "2025",
-    client: "Setsubi Pro (設備プロ)",
-    badge: "JP CLIENT AI",
-    accent: "gold",
-    thumbnail: "assets/aijp-thumb.jpg",
-    title: {
-      vi: "設備プロ (Setsubi Pro) - AI Commercial",
-      jp: "設備プロ (Setsubi Pro) - AIプロモーション映像",
-      en: "Setsubi Pro - AI Commercial"
-    },
-    summary: {
-      vi: "Video quảng cáo doanh nghiệp thiết bị Nhật Bản (設備プロ) ứng dụng AI kết hợp hậu kỳ và lời thoại tiếng Nhật.",
-      jp: "日本の設備関連企業「設備プロ」向けAI活用プロモーション映像シリーズ。",
-      en: "Japanese industrial service commercial spots (Setsubi Pro) crafted with AI workflows and post-production."
-    },
-    jobDesc: {
-      vi: "Làm việc trực tiếp bằng tiếng Nhật với doanh nghiệp kỹ thuật 設備プロ, dựng chuỗi video ngắn dọc 9:16 giới thiệu dịch vụ thiết bị & quy trình vận hành.",
-      jp: "日本の設備系クライアント「設備プロ」と日本語で直接連携し、サービス紹介用の縦型9:16プロモーション映像を制作しました。",
-      en: "Collaborated directly in Japanese with Setsubi Pro to produce vertical 9:16 AI service promo videos."
-    },
-    role: { vi: "AI Video Producer & JP Bridge", jp: "AI映像プロデューサー・日越ブリッジ", en: "AI Video Producer & JP Bridge" },
-    tools: ["Higgsfield AI", "After Effects", "Japanese"],
-    driveVideos: [
-      { label: "設備プロ 1", id: "1C8hGjqQvZwW938b99FQ-3SVj4XSBXqBO", aspect: "9:16" },
-      { label: "設備プロ 2", id: "1H-aJ_aiwFmgqpRAZRvQAJdZvHGuaj4CO", aspect: "9:16" }
-    ],
-    driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
-    files: ["設備プロ 1 260307.mp4", "設備プロ 2.mp4"]
-  },
-  {
-    id: "construction-ai",
-    track: "ai",
-    year: "2025",
-    client: "Construction AI Series",
-    badge: "AI TIMELAPSE",
-    accent: "teal",
-    thumbnail: "assets/construction-thumb.jpg",
-    title: {
-      vi: "Construction Timelapse (AI Architecture)",
-      jp: "建設タイムラプス (AI建築映像)",
-      en: "Construction Timelapse (AI Architecture)"
-    },
-    summary: {
-      vi: "Chuỗi video timelapse kiến trúc ứng dụng AI mô phỏng quá trình thi công công trình từ đất trống đến hoàn thiện.",
-      jp: "更地から完成までの建築施工プロセスをAIで再現したタイムラプス映像シリーズ。",
-      en: "AI-generated architectural construction timelapse series transforming empty lots into finished structures."
-    },
-    jobDesc: {
-      vi: "Thiết lập chuỗi keyframe tiến độ xây dựng, điều khiển chuyển động camera ổn định bằng AI và hậu kỳ ghép nhịp chuyển cảnh mượt mà.",
-      jp: "施工段階ごとのキーフレーム設計とAIカメラ制御を行い、滑らかな建築タイムラプス映像として仕上げました。",
-      en: "Designed staged construction keyframes, controlled camera continuity with AI, and edited seamless timelapse transitions."
-    },
-    role: { vi: "AI Video Producer", jp: "AI映像プロデューサー", en: "AI Video Producer" },
-    tools: ["Higgsfield AI", "After Effects", "Premiere Pro"],
-    driveVideos: [
-      { label: "Timelapse 1", id: "1Gyz41AIH1tg3e3lQ4DbXDxWZqHirjt5G" },
-      { label: "Timelapse 2", id: "1uCx8qN5cycBGt6Jx2nS02p30wbgZxMpj" },
-      { label: "Timelapse 3", id: "1hSzipALAegU4sbgCqENQWGJOxUGHB_9E" }
-    ],
-    driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
-    files: ["Construction Timelapse 1.mp4", "Construction Timelapse 2.mp4", "Construction Timelapse 3.mp4"]
-  },
-  {
     id: "mech-bay-3d",
     track: "3d",
     year: "2024",
@@ -701,6 +602,12 @@ const PROJECTS = [
     badge: "BLENDER + UNITY",
     accent: "vermilion",
     thumbnail: "assets/mech-thumb.jpg",
+    gallery: [
+      { label: "Hangar Overview", src: "assets/mech-1.jpg" },
+      { label: "Mech Assembly", src: "assets/mech-2.jpg" },
+      { label: "Corridor Shot", src: "assets/mech-3.jpg" },
+      { label: "Front Elevation", src: "assets/mech-4.jpg" }
+    ],
     title: {
       vi: "Mech Maintenance Bay (3D Environment)",
       jp: "メカ整備ベイ (3D環境・ロボット)",
@@ -918,6 +825,105 @@ const PROJECTS = [
     driveVideoId: "1pj_LeJuneGUp1XMDVsQt24at435SKddO",
     driveUrl: "https://drive.google.com/drive/folders/1-9ZtYS3JW5nalzNXWt4itlYVeS-nqIVw",
     files: ["ICHI.mp4"]
+  },
+  {
+    id: "ai-web3-brand",
+    track: "ai",
+    year: "2025",
+    client: "Web3 & Creative AI",
+    badge: "AI COMMERCIAL",
+    accent: "teal",
+    thumbnail: "assets/aiweb3-thumb.jpg",
+    title: {
+      vi: "$HYPER Rebrand, CoinFlip & The Builder Awakens",
+      jp: "$HYPER・CoinFlip・The Builder Awakens (AI映像)",
+      en: "$HYPER Rebrand, CoinFlip & The Builder Awakens"
+    },
+    summary: {
+      vi: "Loạt video thương hiệu Web3 & phim ngắn ý tưởng sản xuất bằng workflow AI kết hợp chỉnh màu, VFX và sound design.",
+      jp: "生成AIワークフローと実務ポスプロ・VFXを組み合わせたWeb3ブランド映像＆コンセプト短編。",
+      en: "Web3 brand films and cinematic concept trailers crafted with AI generation, VFX, and sound design."
+    },
+    jobDesc: {
+      vi: "Xây dựng kịch bản hình ảnh, điều khiển prompt & chuyển động camera trên Higgsfield AI để giữ tính nhất quán nhân vật, sau đó hậu kỳ ghép logo, chỉnh màu điện ảnh và mix SFX.",
+      jp: "Higgsfield AIを用いてカメラワークとキャラクターの一貫性を制御しながら映像生成を行い、後工程でロゴ合成・カラーグレーディング・音響仕上げを実施しました。",
+      en: "Directed visual scripts and camera motion in Higgsfield AI for character consistency, followed by logo compositing, film grading, and SFX mixing."
+    },
+    role: { vi: "AI Creative Director & Editor", jp: "AIクリエイティブディレクター", en: "AI Creative Director & Editor" },
+    tools: ["Higgsfield AI", "After Effects", "Premiere Pro"],
+    driveVideos: [
+      { label: "$HYPER Rebrand", id: "1qst07C0od0C5Rb6LSr8cieRObHhySrNp" },
+      { label: "CoinFlip", id: "1AXGPZx852p3i-lWyJbb17TQaeKCjyihe" },
+      { label: "CoinFlip #2", id: "1ZHr8UGJ86an2He7dTM2DgYMzhhGptMZB" },
+      { label: "The Builder Awakens", id: "1w09fk4ATWs6zlK0gYU59US70em_Kiqu2" }
+    ],
+    driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
+    files: ["$HYPER Rebrand Video.mp4", "CoinFlip.mp4", "CoinFlip Video #2.mp4", "The Builder Awakens.mp4"]
+  },
+  {
+    id: "setsubi-pro-ai",
+    track: "ai",
+    year: "2025",
+    client: "Setsubi Pro (設備プロ)",
+    badge: "JP CLIENT AI",
+    accent: "gold",
+    thumbnail: "assets/aijp-thumb.jpg",
+    title: {
+      vi: "設備プロ (Setsubi Pro) - AI Commercial",
+      jp: "設備プロ (Setsubi Pro) - AIプロモーション映像",
+      en: "Setsubi Pro - AI Commercial"
+    },
+    summary: {
+      vi: "Video quảng cáo doanh nghiệp thiết bị Nhật Bản (設備プロ) ứng dụng AI kết hợp hậu kỳ và lời thoại tiếng Nhật.",
+      jp: "日本の設備関連企業「設備プロ」向けAI活用プロモーション映像シリーズ。",
+      en: "Japanese industrial service commercial spots (Setsubi Pro) crafted with AI workflows and post-production."
+    },
+    jobDesc: {
+      vi: "Làm việc trực tiếp bằng tiếng Nhật với doanh nghiệp kỹ thuật 設備プロ, dựng chuỗi video ngắn dọc 9:16 giới thiệu dịch vụ thiết bị & quy trình vận hành.",
+      jp: "日本の設備系クライアント「設備プロ」と日本語で直接連携し、サービス紹介用の縦型9:16プロモーション映像を制作しました。",
+      en: "Collaborated directly in Japanese with Setsubi Pro to produce vertical 9:16 AI service promo videos."
+    },
+    role: { vi: "AI Video Producer & JP Bridge", jp: "AI映像プロデューサー・日越ブリッジ", en: "AI Video Producer & JP Bridge" },
+    tools: ["Higgsfield AI", "After Effects", "Japanese"],
+    driveVideos: [
+      { label: "設備プロ 1", id: "1C8hGjqQvZwW938b99FQ-3SVj4XSBXqBO", aspect: "9:16" },
+      { label: "設備プロ 2", id: "1H-aJ_aiwFmgqpRAZRvQAJdZvHGuaj4CO", aspect: "9:16" }
+    ],
+    driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
+    files: ["設備プロ 1 260307.mp4", "設備プロ 2.mp4"]
+  },
+  {
+    id: "construction-ai",
+    track: "ai",
+    year: "2025",
+    client: "Construction AI Series",
+    badge: "AI TIMELAPSE",
+    accent: "teal",
+    thumbnail: "assets/construction-thumb.jpg",
+    title: {
+      vi: "Construction Timelapse (AI Architecture)",
+      jp: "建設タイムラプス (AI建築映像)",
+      en: "Construction Timelapse (AI Architecture)"
+    },
+    summary: {
+      vi: "Chuỗi video timelapse kiến trúc ứng dụng AI mô phỏng quá trình thi công công trình từ đất trống đến hoàn thiện.",
+      jp: "更地から完成までの建築施工プロセスをAIで再現したタイムラプス映像シリーズ。",
+      en: "AI-generated architectural construction timelapse series transforming empty lots into finished structures."
+    },
+    jobDesc: {
+      vi: "Thiết lập chuỗi keyframe tiến độ xây dựng, điều khiển chuyển động camera ổn định bằng AI và hậu kỳ ghép nhịp chuyển cảnh mượt mà.",
+      jp: "施工段階ごとのキーフレーム設計とAIカメラ制御を行い、滑らかな建築タイムラプス映像として仕上げました。",
+      en: "Designed staged construction keyframes, controlled camera continuity with AI, and edited seamless timelapse transitions."
+    },
+    role: { vi: "AI Video Producer", jp: "AI映像プロデューサー", en: "AI Video Producer" },
+    tools: ["Higgsfield AI", "After Effects", "Premiere Pro"],
+    driveVideos: [
+      { label: "Timelapse 1", id: "1Gyz41AIH1tg3e3lQ4DbXDxWZqHirjt5G" },
+      { label: "Timelapse 2", id: "1uCx8qN5cycBGt6Jx2nS02p30wbgZxMpj" },
+      { label: "Timelapse 3", id: "1hSzipALAegU4sbgCqENQWGJOxUGHB_9E" }
+    ],
+    driveUrl: "https://drive.google.com/drive/folders/1kOwZn1eviAAXyBRpQ4P_qdqgZKNuZUPH",
+    files: ["Construction Timelapse 1.mp4", "Construction Timelapse 2.mp4", "Construction Timelapse 3.mp4"]
   }
 ];
 
