@@ -738,9 +738,21 @@ const PROJECTS = [
     track: "storyboard",
     year: "2024",
     client: "Mihamakan (三浜館)",
-    badge: "BRANDING",
-    accent: "vermilion",
-    thumbnail: "assets/mihama-thumb.jpg",
+    badge: "RYOKAN BRANDING",
+    accent: "teal",
+    theme: "ryokan",
+    thumbnail: "assets/mihama-thumb.jpg?v=20261230mihama",
+    gallery: [
+      { label: "Exterior & Noren", src: "assets/mihama-thumb.jpg?v=20261230mihama" },
+      { label: "MIHAMA Emblem", src: "assets/mihama-logo.jpg?v=20261230mihama" },
+      { label: "Identity Mockup", src: "assets/mihama-identity.jpg" }
+    ],
+    websiteUrl: "https://travel.rakuten.co.jp/HOTEL/188958/188958.html",
+    websiteLabel: {
+      vi: "Trang chủ Mihamakan (Rakuten Travel) ↗",
+      jp: "三浜館 公式ページ (楽天トラベル) ↗",
+      en: "Mihamakan Official Site (Rakuten Travel) ↗"
+    },
     title: {
       vi: "Mihama (三浜館) - Brand Identity",
       jp: "三浜館 (Mihama) - ブランドアイデンティティ",

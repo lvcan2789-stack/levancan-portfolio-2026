@@ -670,7 +670,7 @@
         )
         .join("");
       embedHtml = `
-        <div class="modal-gallery-stage ${proj.theme === "pop-punk" ? "is-pop-punk-stage" : ""}">
+        <div class="modal-gallery-stage ${proj.theme === "pop-punk" ? "is-pop-punk-stage" : proj.theme === "ryokan" ? "is-ryokan-stage" : ""}">
           <div class="modal-gallery-main">
             <img id="modalGalleryMainImg" src="${proj.gallery[0].src}" alt="${proj.gallery[0].label}" />
           </div>
@@ -758,12 +758,16 @@
       </div>
 
       <div class="modal-actions-row">
+        ${proj.websiteUrl ? `<a class="btn btn-ryokan" href="${proj.websiteUrl}" target="_blank" rel="noopener">${(proj.websiteLabel && proj.websiteLabel[lang]) || "Official Site ↗"}</a>` : ""}
         <button type="button" class="btn btn-primary" id="innerCloseBtn">${t("modal.close")}</button>
       </div>
     `;
 
     const panel = modalOverlay.querySelector(".modal-panel");
-    if (panel) panel.classList.toggle("is-pop-punk", proj.theme === "pop-punk");
+    if (panel) {
+      panel.classList.toggle("is-pop-punk", proj.theme === "pop-punk");
+      panel.classList.toggle("is-ryokan", proj.theme === "ryokan");
+    }
 
     document.getElementById("innerCloseBtn").addEventListener("click", closeModal);
     modalBody.querySelectorAll(".modal-gal-thumb").forEach((thumb) => {
