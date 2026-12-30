@@ -630,6 +630,24 @@
       `;
     };
 
+    const buildDriveEmbed = (driveId, aspectClass, titleText) => {
+      if (proj.thumbnail) {
+        return `
+          <div class="embed-wrap ${aspectClass}" id="modalEmbedWrap" data-drive-id="${driveId}" data-drive-title="${titleText}">
+            <button type="button" class="modal-drive-poster" id="modalDrivePosterBtn" aria-label="Play ${titleText}">
+              <img src="${proj.thumbnail}" alt="${titleText}" />
+              <span class="modal-drive-play-btn" aria-hidden="true">▶</span>
+            </button>
+          </div>
+        `;
+      }
+      return `
+        <div class="embed-wrap ${aspectClass}" id="modalEmbedWrap">
+          <iframe id="modalDriveIframe" src="https://drive.google.com/file/d/${driveId}/preview" title="${titleText}" allow="autoplay" allowfullscreen></iframe>
+        </div>
+      `;
+    };
+
     if (proj.youtubeId) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       embedHtml = `
@@ -655,19 +673,13 @@
               .join("")}</div>`
           : "";
       embedHtml = `
-        <div class="embed-wrap ${aspectClass}" id="modalEmbedWrap">
-          <iframe id="modalDriveIframe" src="https://drive.google.com/file/d/${proj.driveVideos[0].id}/preview" title="${proj.title[lang]}" allow="autoplay" allowfullscreen></iframe>
-        </div>
+        ${buildDriveEmbed(proj.driveVideos[0].id, aspectClass, proj.title[lang])}
         ${switcherHtml}
       `;
     } else if (proj.driveVideoId) {
       if (window.CityPopBGM && window.CityPopBGM.isPlaying()) window.CityPopBGM.stop();
       const aspectClass = proj.aspect === "9:16" ? "is-vertical" : proj.aspect === "1:1" ? "is-square" : "";
-      embedHtml = `
-        <div class="embed-wrap ${aspectClass}" id="modalEmbedWrap">
-          <iframe src="https://drive.google.com/file/d/${proj.driveVideoId}/preview" title="${proj.title[lang]}" allow="autoplay" allowfullscreen></iframe>
-        </div>
-      `;
+      embedHtml = buildDriveEmbed(proj.driveVideoId, aspectClass, proj.title[lang]);
     } else if (proj.driveDocs && proj.driveDocs.length) {
       const switcherHtml = `
         <div class="modal-video-switcher">${proj.driveDocs
@@ -793,16 +805,39 @@
         thumb.classList.add("active");
       });
     });
+    const mountDriveIframe = (driveId, autoplay) => {
+      const wrap = document.getElementById("modalEmbedWrap");
+      if (!wrap) return;
+      let frame = document.getElementById("modalDriveIframe");
+      const src = `https://drive.google.com/file/d/${driveId}/preview${autoplay ? "?autoplay=1" : ""}`;
+      if (!frame) {
+        const titleText = wrap.dataset.driveTitle || proj.title[lang];
+        wrap.innerHTML = `<iframe id="modalDriveIframe" src="${src}" title="${titleText}" allow="autoplay" allowfullscreen></iframe>`;
+      } else {
+        frame.src = src;
+      }
+    };
+
+    const posterBtn = document.getElementById("modalDrivePosterBtn");
+    if (posterBtn) {
+      posterBtn.addEventListener("click", () => {
+        const wrap = document.getElementById("modalEmbedWrap");
+        if (wrap && wrap.dataset.driveId) {
+          mountDriveIframe(wrap.dataset.driveId, true);
+        }
+      });
+    }
+
     modalBody.querySelectorAll(".modal-vid-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
-        const frame = document.getElementById("modalDriveIframe");
         const wrap = document.getElementById("modalEmbedWrap");
-        if (frame) frame.src = `https://drive.google.com/file/d/${pill.dataset.driveId}/preview`;
         if (wrap) {
           const asp = pill.dataset.aspect || "16:9";
           wrap.classList.toggle("is-vertical", asp === "9:16");
           wrap.classList.toggle("is-square", asp === "1:1");
+          wrap.dataset.driveId = pill.dataset.driveId;
         }
+        mountDriveIframe(pill.dataset.driveId, pill.dataset.aspect !== "doc");
         modalBody.querySelectorAll(".modal-vid-pill").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
       });
